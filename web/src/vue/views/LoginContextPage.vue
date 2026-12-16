@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, ref } from 'vue';
+import { inject, reactive, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { authSession, loginClinicalSession } from '../../auth-session';
 import { clinicalContext } from '../../clinical-api';
@@ -8,7 +8,8 @@ import { aiMedicalAssistantRoster, aiMedicalAssistantRosterSummary } from '../ai
 
 const route = useRoute();
 const router = useRouter();
-const form = reactive({ username: '', password: '' });
+const prototypeLogin = inject<{ username: string; password: string } | null>('prototypeLogin', null);
+const form = reactive(prototypeLogin ? { ...prototypeLogin } : { username: '', password: '' });
 const busy = ref(false);
 const message = ref('');
 const passwordVisible = ref(false);
@@ -73,12 +74,13 @@ async function login() {
       <div class="system-login-heading">
         <span>系统统一身份认证</span>
         <h2 id="login-title">登录{{ brandConfig.systemName || 'HaoEMR' }}</h2>
-        <p>请使用您的系统账号继续</p>
+        <p v-if="prototypeLogin">本机交互原型已填入演示账号，点击「登录系统」即可进入。</p>
+        <p v-else>请使用您的系统账号继续</p>
       </div>
       <p v-if="message" class="system-login-message" role="alert">{{ message }}</p>
       <form class="system-login-form" @submit.prevent="login">
-        <div class="system-login-control"><label for="system-login-username">用户名</label><input id="system-login-username" v-model="form.username" name="username" autocomplete="username" autofocus required placeholder="请输入系统账号" /></div>
-        <div class="system-login-control"><label for="system-login-password">密码</label><div class="system-password-field"><input id="system-login-password" v-model="form.password" name="password" :type="passwordVisible ? 'text' : 'password'" autocomplete="current-password" required minlength="8" placeholder="请输入密码" /><button type="button" :aria-label="passwordVisible ? '隐藏密码' : '显示密码'" @click="passwordVisible = !passwordVisible">{{ passwordVisible ? '隐藏' : '显示' }}</button></div></div>
+        <div class="system-login-control"><label for="system-login-username">用户名</label><input id="system-login-username" v-model="form.username" name="username" autocomplete="username" :readonly="!!prototypeLogin" :autofocus="!prototypeLogin" required placeholder="请输入系统账号" /></div>
+        <div class="system-login-control"><label for="system-login-password">密码</label><div class="system-password-field"><input id="system-login-password" v-model="form.password" name="password" :type="passwordVisible ? 'text' : 'password'" :readonly="!!prototypeLogin" autocomplete="current-password" required minlength="8" placeholder="请输入密码" /><button type="button" :aria-label="passwordVisible ? '隐藏密码' : '显示密码'" @click="passwordVisible = !passwordVisible">{{ passwordVisible ? '隐藏' : '显示' }}</button></div></div>
         <button class="system-login-submit" :disabled="busy">{{ busy ? '正在安全验证…' : '登录系统' }}</button>
       </form>
       <footer><span>数据传输加密</span><span>会话服务端撤销</span><span>审计记录留痕</span><a href="https://github.com/LIUgongxi2046/haoemr" target="_blank" rel="noreferrer">AGPL-3.0 许可与源码</a></footer>

@@ -2,7 +2,7 @@
 import EvaMessageContent from '../components/EvaMessageContent.vue';
 import { useQuery } from '@tanstack/vue-query';
 import AgentCandidateReview from '../components/AgentCandidateReview.vue';
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import { computed, inject, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { evaConversationTransfer, takeEvaConversation, type EvaChatMessage as ChatMessage, type EvaConversationTransfer } from '../eva-conversation-handoff';
 import { useRoute, useRouter } from 'vue-router';
 
@@ -361,6 +361,16 @@ watch(evaConversationTransfer, transfer => {
   const incoming = takeEvaConversation();
   if (incoming) void resumeTransferredConversation(incoming);
 }, { immediate: true });
+
+// 仅在原型预览中自动展示当前就诊已有的聊天记录。
+if (inject('evaOpenLatestHistory', false)) {
+  watch(history, runs => {
+    if (busy.value || draft.value || messages.value.length || conversationVersion !== 0) return;
+    const current = patient.current.value;
+    const latest = runs.find(run => run.patient_id === current.patientId && run.encounter_id === current.encounterId);
+    if (latest) loadHistory(latest);
+  }, { immediate: true });
+}
 
 watch([threadEl, pendingHandoffScroll], ([thread, messageId]) => {
   if (!thread || !messageId) return;

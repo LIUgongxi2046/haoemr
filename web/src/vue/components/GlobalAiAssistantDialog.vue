@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import EvaMessageContent from './EvaMessageContent.vue';
 import { useQuery } from '@tanstack/vue-query';
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import { computed, inject, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { publishEvaConversation, type EvaChatMessage as ChatMessage, type EvaConversationTransfer } from '../eva-conversation-handoff';
 import { issueAiLease, listModelDeployments } from '../../api/ai-platform';
-import { cancelMedicalAgentRun, createMedicalAgentRun, getMedicalAgentRun, issueMedicalAgentCatalogLease, issueMedicalAgentRunLease, listMedicalAgentCatalog, resolveMedicalAgentRouting, retryMedicalAgentRun } from '../../api/medical-agents';
+import { cancelMedicalAgentRun, createMedicalAgentRun, getMedicalAgentRun, issueMedicalAgentCatalogLease, issueMedicalAgentRunLease, listMedicalAgentCatalog, listMedicalAgentRuns, resolveMedicalAgentRouting, retryMedicalAgentRun } from '../../api/medical-agents';
 import type { MedicalAgentFamilyWire, MedicalAgentReleaseWire, MedicalAgentRunWire } from '../../generated/contracts';
 import { toClinicalIssue } from '../clinical-error';
 import { doctorFacingAiText, doctorFacingTeamName } from '../medical-ai-terminology';
@@ -72,7 +72,13 @@ const modelAvailabilityNotice = computed(() => {
 const selectedAgent = computed(() => agents.value.find((family) => family.main_agent.agent_code === selectedAgentCode.value));
 const selectedChild = computed(() => selectedAgent.value?.child_agents.find((child) => child.stage_code === selectedStageCode.value));
 const selectedModel = computed(() => availableModels.value.find((model) => model.model_deployment_id === selectedModelId.value));
-const issue = computed(() => { const error = agentQuery.error.value ?? modelLeaseQuery.error.value ?? modelsQuery.error.value ?? runLeaseQuery.error.value; return error ? toClinicalIssue(error) : null; });
+const previewHistory = inject('evaOpenLatestHistory', false) ? useQuery({
+  queryKey: computed(() => ['global-eva', 'history', patient.current.value.patientId, patient.current.value.encounterId]),
+  queryFn: () => listMedicalAgentRuns(runLeaseQuery.data.value!, patient.current.value.patientId, patient.current.value.encounterId),
+  enabled: computed(() => props.open && hasPatientContext.value && Boolean(runLeaseQuery.data.value)),
+  retry: false, staleTime: 30_000, gcTime: 0,
+}) : null;
+const issue = computed(() => { const error = agentQuery.error.value ?? modelLeaseQuery.error.value ?? modelsQuery.error.value ?? runLeaseQuery.error.value ?? previewHistory?.error.value; return error ? toClinicalIssue(error) : null; });
 const childAgentCount = computed(() => agents.value.reduce((count, family) => count + family.child_agents.length, 0));
 
 watch([() => props.open, () => props.mode], async ([open, mode]) => { await nextTick(); const element = rootElement.value; if (!(element instanceof HTMLDialogElement)) return; if (mode === 'center' && open && !element.open) element.showModal(); if (!open && element.open) element.close(); }, { immediate: true });
@@ -99,6 +105,19 @@ watch(() => props.open, (open) => {
 }, { immediate: true });
 
 function clinicianAgentName(name: string) { return doctorFacingTeamName(name); }
+function viewHistory(run: MedicalAgentRunWire) {
+  const current = patient.current.value;
+  if (busy.value || run.patient_id !== current.patientId || run.encounter_id !== current.encounterId) return;
+  const reply: ChatMessage = { id: crypto.randomUUID(), role: 'assistant', text: '', eventsCollapsed: true };
+  applyRun(reply, run);
+  messages.value.push({ id: crypto.randomUUID(), role: 'user', text: run.objective }, reply);
+  sidePatientOpen.value = false;
+}
+if (previewHistory) {
+  watch(previewHistory.data, runs => {
+    if (props.open && !messages.value.length && !draft.value && !notice.value && runs?.length) viewHistory(runs[0]);
+  });
+}
 function scopeLabel(scope: ContextScope) { return ({ RECORDS: '病历文书', ORDERS: '医嘱执行', RESULTS: '检查检验', TASKS: '任务随访', ATTACHMENTS: '病历附件', CONFIGURATION: '知识与规则' } as Record<ContextScope, string>)[scope]; }
 function requestClose() { emit('close'); }
 function changeMode(mode: 'center' | 'side') { if (mode !== props.mode) emit('mode-change', mode); }
@@ -254,7 +273,9 @@ function startWidthResize(event: PointerEvent) {
           </section>
           <div class="eva-patient-slot" :class="{ side: mode === 'side', open: sidePatientOpen }">
             <button v-if="mode === 'side' && !sidePatientOpen" type="button" class="eva-side-patient-bar" :aria-expanded="false" @click="sidePatientOpen = true"><span>当前患者</span><strong>{{ patient.current.value.patientId ? patient.current.value.patientName : '未选择患者' }}</strong><small>{{ patient.current.value.patientSummary }} · {{ patient.current.value.label }}</small><i aria-hidden="true">▴</i></button>
-            <EvaPatientPicker v-if="mode !== 'side' || sidePatientOpen" :current="patient.current.value" :defaults="evaDefaultPatientContexts" :results="patient.results.value" :encounters="patient.encounters.value" :selected-patient-id="patient.selectedPatient.value?.patient_id ?? ''" :searching="patient.searching.value" :loading-encounters="patient.loadingEncounters.value" :notice="patient.notice.value" compact @search="patient.search" @select-default="selectDefault" @select-patient="selectSearchPatient" @select-encounter="selectEncounter" @unbind="unbindPatient" />
+            <EvaPatientPicker v-if="mode !== 'side' || sidePatientOpen" :current="patient.current.value" :defaults="evaDefaultPatientContexts" :results="patient.results.value" :encounters="patient.encounters.value" :selected-patient-id="patient.selectedPatient.value?.patient_id ?? ''" :searching="patient.searching.value" :loading-encounters="patient.loadingEncounters.value" :notice="patient.notice.value" compact
+              :history="previewHistory?.data.value" :history-loading="previewHistory?.isFetching.value" @select-history="viewHistory"
+              @search="patient.search" @select-default="selectDefault" @select-patient="selectSearchPatient" @select-encounter="selectEncounter" @unbind="unbindPatient" />
           </div>
         </section>
       </div>

@@ -4,19 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102A43">
-  <title>HaoEMR · A 方案 UI 设计预览</title>
-  <link rel="stylesheet" href="../../prototype/app/styles.css?v=0.13.0">
-  <link rel="stylesheet" href="../ui-theme.css?v=1.2.0">
+  <title>HaoEMR · 交互原型</title>
 </head>
-<body data-ui-delivery="A-clinical-trust-blue">
-  <div class="prototype-badge">设计交付 · A 临床可信蓝 · 合成数据</div>
-  <div id="app"></div>
-  <script src="../../prototype/app/app.js?v=0.13.0"></script>
-  <script src="../../prototype/app/extensions.js?v=0.13.0"></script>
-  <script src="../../prototype/app/coverage.js?v=0.13.0"></script>
-  <script src="../../prototype/app/specialties.js?v=0.13.0"></script>
-  <script src="../../prototype/app/specialty-v12.js?v=0.13.0"></script>
-  <script src="../../prototype/app/specialty-v13.js?v=0.13.0"></script>
-  <script src="./ui-icons.js?v=1.2.0"></script>
+<body>
+  <main><a href="../../../../prototype/prototype.html">打开 HaoEMR 交互原型</a></main>
+  <script>
+    const preview = new URL('../../../../prototype/prototype.html', location.href);
+    preview.search = location.search;
+    preview.hash = location.hash;
+    location.replace(preview);
+  </script>
 </body>
 </html>

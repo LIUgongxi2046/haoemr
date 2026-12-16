@@ -1,0 +1,248 @@
+﻿页面,标识,路径,范围,含脱敏记录,默认类型,默认内容,默认条数,直接来源,可选内容
+质量改进项目,quality-initiatives,/quality-center/initiatives,页面资料,否,项目定义,制度选项,3,quality-governance-depth.ts,制度选项、质量管理
+院科质控个案,department-qc-cases,/department-qc/cases,页面资料,否,项目定义,制度选项,5,quality-governance-depth.ts,制度选项、质量管理
+评级评估,quality-rating-assessments,/quality-rating/assessments,页面资料,否,项目定义,制度选项,3,quality-governance-depth.ts,制度选项、质量管理
+院感线索,infection-event-clues,/infection-events/clues,页面资料,是,脱敏记录,微生物检验,857,hosp/microbiologyevents,微生物检验、制度选项
+资质授权,credential-grants,/credentials/grants,页面资料,否,项目定义,制度选项,4,quality-governance-depth.ts,制度选项、质量管理
+病历版本差异,record-diff,/record-diff,页面资料,否,项目定义,差异查询,1,contracts/openapi.json,差异查询、文书版本
+系统管理工作台,admin,/admin,页面资料,否,项目定义,业务配置目录,16,configuration-studios.ts,业务配置目录、操作授权条件
+管理审计与权限复核,admin-audit,/admin-audit,页面资料,否,项目定义,审计查询,2,contracts/openapi.json,审计查询、系统事件定义
+认证与账户安全策略,admin-auth,/admin-auth,页面资料,否,项目定义,会话管理,3,contracts/openapi.json,会话管理、访问权限
+字典、术语与值集中心,admin-dictionaries,/admin-dictionaries,页面资料,否,编码参考,检验项目字典,1622,hosp/d_labitems,检验项目字典、字典项目
+通知调度与批量任务,admin-jobs,/admin-jobs,页面资料,否,项目定义,配置字段,7,configuration-studios.ts,配置字段、业务配置目录
+医院主数据管理,admin-master-data,/admin-master-data,页面资料,否,编码参考,检验项目字典,1622,hosp/d_labitems,检验项目字典、历史病区、配置字段
+组织机构与工作单元,admin-org,/admin-org,页面资料,否,样本统计,历史病区,31,hosp/transfers,历史病区、组织结构
+系统参数与功能开关,admin-parameters,/admin-parameters,页面资料,否,项目定义,配置字段,6,configuration-studios.ts,配置字段、业务配置目录
+权限策略与访问模拟,admin-permissions,/admin-permissions,页面资料,否,项目定义,操作授权条件,10,contracts/governance.source.json,操作授权条件、访问权限
+角色、工作组与职责分离,admin-roles,/admin-roles,页面资料,否,项目定义,角色分配,2,contracts/openapi.json,角色分配、访问权限
+模板、编号与输出管理,admin-templates,/admin-templates,页面资料,否,项目定义,文书模板,5,contracts/openapi.json,文书模板、门诊文书章节
+用户、人员与账户管理,admin-users,/admin-users,页面资料,否,项目定义,人员管理,5,contracts/openapi.json,
+入院、病区与床位管理,admission-bed,/admission-bed,页面资料,是,脱敏记录,病区流转,1190,hosp/transfers,病区流转、住院记录
+医助运行证据采集,agent,/agent,页面资料,否,项目定义,运行与候选,5,contracts/openapi.json,运行与候选、医助职责
+医助agent设计与编排,agent-catalog,/agent-catalog,页面资料,否,项目定义,医助职责,5,contracts/governance.source.json,医助职责、医助能力
+医助团队与能力工具编排,agent-compose,/agent-compose,页面资料,否,项目定义,配置字段,6,configuration-studios.ts,配置字段、业务配置目录
+医助诊疗范围策略,agent-context,/agent-context,页面资料,否,项目定义,配置字段,5,configuration-studios.ts,配置字段、业务配置目录
+医助评测与发布审核,agent-evals,/agent-evals,页面资料,否,项目定义,配置字段,7,configuration-studios.ts,配置字段、业务配置目录
+AI医助 EVA,ai-assistant,/ai-assistant,页面资料,是,脱敏记录,患者登记,100,hosp/patients,患者登记、急诊到离院、预检分诊、住院记录、住院检验、住院处方、医助能力、医助工具、医助职责
+医助运行证据采集,ai-capture,/ai-capture,页面资料,否,项目定义,运行与候选,5,contracts/openapi.json,运行与候选、系统事件定义
+AI 中心（规划页）,ai-center,/ai-center,页面资料,否,项目定义,医助能力,58,medical-agents/skills-v1.json,医助能力、医助职责
+主动提醒详情,ai-reminder-detail,/ai-reminder-detail,页面资料,否,项目定义,临床提醒,4,contracts/openapi.json,临床提醒、任务能力
+医助运行监测,aiops,/aiops,页面资料,否,项目定义,调用预算,6,contracts/openapi.json,调用预算、运行与候选
+麻醉,anesthesia-workbench,/anesthesia-workbench,页面资料,是,项目定义,麻醉病例核对项,11,specialty-execution-workbenches.ts,麻醉病例核对项、住院操作编码
+预约挂号与就诊队列,appointment-registration,/appointment-registration,页面资料,是,脱敏记录,院外测量记录,2964,hosp/omr,院外测量记录、预约与队列
+病案资产与共享文档中心,archive-assets,/archive-assets,页面资料,是,项目定义,制度选项,4,quality-governance-depth.ts,制度选项、资产目录、住院记录
+病案借阅、复制与对外提供,archive-borrow,/archive-borrow,页面资料,否,项目定义,借阅与归还,3,contracts/openapi.json,借阅与归还、制度选项
+病案目录与完整性,archive-catalog,/archive-catalog,页面资料,是,脱敏记录,住院记录,275,hosp/admissions,住院记录、住院诊断、资产目录
+病案完整性、签名与长期验真,archive-integrity,/archive-integrity,页面资料,否,项目定义,完整性核验,2,contracts/openapi.json,完整性核验、制度选项
+病案长期保存与恢复验证,archive-preservation,/archive-preservation,页面资料,否,项目定义,存储核验,1,contracts/openapi.json,存储核验、制度选项
+纸质病历扫描与智能编目,archive-scan,/archive-scan,页面资料,否,项目定义,扫描与识别,2,contracts/openapi.json,扫描与识别、资产目录
+病案资产证据详情,asset-detail,/asset-detail,页面资料,否,项目定义,资产目录,17,contracts/openapi.json,资产目录、制度选项
+备份恢复与完整性报告,backup,/backup,页面资料,否,项目定义,配置字段,5,configuration-studios.ts,配置字段、业务配置目录
+费用结算,billing,/billing,页面资料,是,脱敏记录,计费项目编码,61,hosp/hcpcsevents,计费项目编码、住院记录
+能力包与灰度发布,capability-pack,/capability-pack,页面资料,否,项目定义,专科支持,6,contracts/openapi.json,专科支持、专科资料目录
+执行总览,care-operations,/care-operations,页面资料,是,脱敏记录,给药记录,1699,hosp/emar,给药记录、ICU 操作、住院检验
+临床业务门户,clinical,/clinical,页面资料,是,脱敏记录,患者登记,100,hosp/patients,患者登记、住院记录、急诊到离院、院外测量记录
+统一临床任务与临床路径,clinical-tasks,/clinical-tasks,页面资料,否,项目定义,任务操作,10,contracts/openapi.json,任务操作、任务能力
+研究队列构建器,cohort-builder,/cohort-builder,页面资料,是,脱敏记录,患者登记,100,hosp/patients,患者登记、住院诊断、住院记录
+配置差异、审批与灰度发布,config-release,/config-release,页面资料,否,项目定义,配置字段,4,configuration-studios.ts,配置字段、业务配置目录
+配置包升级与冲突处理,config-upgrade,/config-upgrade,页面资料,否,项目定义,配置字段,4,configuration-studios.ts,配置字段、业务配置目录
+临床资质与医疗授权中心,credentials,/credentials,页面资料,否,项目定义,制度选项,4,quality-governance-depth.ts,制度选项、质量管理
+数据总览,data-center,/data-center,页面资料,否,样本统计,研究数据表,29,MIMIC-IV 2.2,研究数据表、历史病区、检验项目字典
+全院数据质量与问题工单,data-quality,/data-quality,页面资料,否,样本统计,字段完整性,217,MIMIC-IV 2.2,字段完整性、检查规则
+口腔护理与术后观察,dental-care,/dental-care,页面资料,是,脱敏记录,相关住院诊断,1,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+口腔诊疗证据,dental-evidence,/dental-evidence,页面资料,是,脱敏记录,相关住院诊断,1,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+随访记录,dental-followup,/dental-followup,页面资料,是,脱敏记录,相关住院诊断,1,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+口腔科质控与安全,dental-qc,/dental-qc,页面资料,是,脱敏记录,相关住院诊断,1,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+口腔记录,dental-record,/dental-record,页面资料,是,脱敏记录,相关住院诊断,1,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+口腔治疗记录,dental-treatment,/dental-treatment,页面资料,是,脱敏记录,相关住院诊断,1,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+口腔科工作台,dental-workbench,/dental-workbench,页面资料,是,脱敏记录,相关住院诊断,1,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+院科病历质控与整改,department-qc,/department-qc,页面资料,否,项目定义,制度选项,5,quality-governance-depth.ts,制度选项、质量管理
+皮肤护理与创面观察,dermatology-care,/dermatology-care,页面资料,是,脱敏记录,相关住院诊断,26,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+皮肤诊疗证据,dermatology-evidence,/dermatology-evidence,页面资料,是,脱敏记录,相关住院诊断,26,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+生物制剂随访,dermatology-followup,/dermatology-followup,页面资料,是,脱敏记录,相关住院诊断,26,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+皮肤科质控与安全,dermatology-qc,/dermatology-qc,页面资料,是,脱敏记录,相关住院诊断,26,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+皮肤科记录,dermatology-record,/dermatology-record,页面资料,是,脱敏记录,相关住院诊断,26,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+生物制剂筛查,dermatology-treatment,/dermatology-treatment,页面资料,是,脱敏记录,相关住院诊断,26,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+皮肤科工作台,dermatology-workbench,/dermatology-workbench,页面资料,是,脱敏记录,相关住院诊断,26,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+设备监护,device-monitoring,/device-monitoring,页面资料,是,脱敏记录,ICU 监护,1536,icu/chartevents + d_items,ICU 监护、ICU 入出记录、设备接口
+医疗设备目录与接入状态,devices,/devices,页面资料,是,项目定义,设备接口,7,contracts/openapi.json,设备接口、ICU 监护
+急诊工作台,emergency,/emergency,页面资料,是,脱敏记录,急诊到离院,222,ed/edstays,急诊到离院、预检分诊、急诊生命体征、急诊诊断
+紧急访问,emergency-access,/emergency-access,页面资料,否,项目定义,访问权限,5,contracts/openapi.json,
+气道风险交接,ent-care,/ent-care,页面资料,是,脱敏记录,相关住院诊断,4,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+耳鼻喉诊疗证据,ent-evidence,/ent-evidence,页面资料,是,脱敏记录,相关住院诊断,4,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+随访记录,ent-followup,/ent-followup,页面资料,是,脱敏记录,相关住院诊断,4,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+耳鼻咽喉科质控与安全,ent-qc,/ent-qc,页面资料,是,脱敏记录,相关住院诊断,4,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+耳鼻喉记录,ent-record,/ent-record,页面资料,是,脱敏记录,相关住院诊断,4,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+耳鼻喉治疗执行,ent-treatment,/ent-treatment,页面资料,是,脱敏记录,相关住院诊断,4,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+耳鼻咽喉科工作台,ent-workbench,/ent-workbench,页面资料,是,脱敏记录,相关住院诊断,4,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+急诊会诊、交接与转运,er-handoff,/er-handoff,页面资料,是,脱敏记录,急诊到离院,222,ed/edstays,急诊到离院、急诊诊断、急诊用药核对
+急诊护理、输液与执行,er-nursing,/er-nursing,页面资料,是,脱敏记录,急诊生命体征,1038,ed/vitalsign,急诊生命体征、急诊药柜记录、急诊用药核对
+急诊抢救留观与去向,er-observation,/er-observation,页面资料,是,脱敏记录,急诊到离院,222,ed/edstays,急诊到离院、急诊生命体征
+急诊病历与抢救记录,er-record,/er-record,页面资料,是,脱敏记录,急诊诊断,545,ed/diagnosis,急诊诊断、预检分诊、急诊生命体征
+急诊预检分诊与分区,er-triage,/er-triage,页面资料,是,脱敏记录,预检分诊,222,ed/triage,预检分诊、急诊到离院
+表单与病历模板设计器,form-designer,/form-designer,页面资料,否,项目定义,配置字段,4,configuration-studios.ts,配置字段、业务配置目录
+检查影像,imaging-workbench,/imaging-workbench,页面资料,是,脱敏记录,影像医嘱,812,hosp/poe,
+院感、传染病与不良事件,infection-events,/infection-events,页面资料,是,脱敏记录,微生物检验,857,hosp/microbiologyevents,微生物检验、制度选项
+住院医生工作站,inpatient,/inpatient,页面资料,是,脱敏记录,住院记录,275,hosp/admissions,住院记录、病区流转、诊疗科别、住院诊断
+住院病程与文书中心,inpatient-course,/inpatient-course,页面资料,是,脱敏记录,病区流转,1190,hosp/transfers,病区流转、诊疗科别、住院操作编码、住院检验
+出院病历与病案归档闭环,inpatient-discharge,/inpatient-discharge,页面资料,是,脱敏记录,住院记录,275,hosp/admissions,住院记录、住院诊断、住院操作编码
+住院病历 · 专注编辑,inpatient-doc-editor,/inpatient-doc-editor,页面资料,是,脱敏记录,住院诊断,4506,hosp/diagnoses_icd + d_icd_diagnoses,住院诊断、住院操作编码、诊疗科别
+住院病历质控与分级审签,inpatient-doc-qc,/inpatient-doc-qc,页面资料,是,项目定义,文书规则,2,contracts/openapi.json,文书规则、住院诊断
+住院文书版本与查房证据,inpatient-doc-versions,/inpatient-doc-versions,页面资料,是,项目定义,文书版本,3,contracts/openapi.json,文书版本、住院记录
+住院患者总览,inpatient-overview,/inpatient-overview,页面资料,是,脱敏记录,住院记录,275,hosp/admissions,住院记录、住院诊断、住院检验、住院处方、ICU 入出记录
+住院药房,inpatient-pharmacy,/inpatient-pharmacy,页面资料,是,脱敏记录,住院处方,2974,hosp/prescriptions,住院处方、给药记录
+安装向导与首次健康检查,install,/install,页面资料,否,项目定义,配置字段,4,configuration-studios.ts,配置字段、业务配置目录
+外部系统集成与互操作中心,integration,/integration,页面资料,否,项目定义,系统事件定义,2,contracts/governance.source.json,系统事件定义、来源系统
+连接器目录与能力卡,integration-connectors,/integration-connectors,页面资料,否,项目定义,来源系统,5,contracts/openapi.json,
+字段映射与历史迁移转换,integration-mapping,/integration-mapping,页面资料,否,项目定义,字段映射,3,contracts/openapi.json,字段映射、检验项目字典
+集成消息追踪与业务对账,integration-messages,/integration-messages,页面资料,否,项目定义,系统事件定义,2,contracts/governance.source.json,系统事件定义、消息处理
+住院查房、会诊与协同,ip-consult,/ip-consult,页面资料,是,脱敏记录,会诊医嘱,537,hosp/poe,会诊医嘱、诊疗科别
+住院医嘱与用药中心,ip-orders,/ip-orders,页面资料,是,脱敏记录,用药医嘱,1351,hosp/poe,用药医嘱、检验医嘱、会诊医嘱、影像医嘱、一般护理医嘱
+住院临床路径执行中心,ip-pathway,/ip-pathway,页面资料,否,项目目录,临床路径目录,59,V355__seed_pathway_knowledge.sql,临床路径目录、路径知识
+住院检查检验与危急值,ip-results,/ip-results,页面资料,是,脱敏记录,住院检验,4003,hosp/labevents + d_labitems,住院检验、微生物检验
+路径知识库,knowledge-center,/knowledge-center,页面资料,否,项目目录,临床路径目录,59,V355__seed_pathway_knowledge.sql,临床路径目录、路径知识
+检验,lab-workbench,/lab-workbench,页面资料,是,脱敏记录,住院检验,4003,hosp/labevents + d_labitems,住院检验、检验医嘱、微生物检验
+LIS 检验报告调阅,lis-report,/lis-report,页面资料,是,脱敏记录,住院检验,4003,hosp/labevents + d_labitems,住院检验、微生物检验
+登录、锁屏恢复与工作上下文,login-context,/login,页面资料,否,项目定义,会话管理,3,contracts/openapi.json,
+心理危机交接,mental-care,/mental-care,页面资料,是,脱敏记录,相关住院诊断,155,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+精神心理诊疗证据,mental-evidence,/mental-evidence,页面资料,是,脱敏记录,相关住院诊断,155,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+危机随访,mental-followup,/mental-followup,页面资料,是,脱敏记录,相关住院诊断,155,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+精神心理科质控与安全,mental-qc,/mental-qc,页面资料,是,脱敏记录,相关住院诊断,155,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+精神心理健康记录,mental-record,/mental-record,页面资料,是,脱敏记录,相关住院诊断,155,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+精神心理治疗执行,mental-treatment,/mental-treatment,页面资料,是,脱敏记录,相关住院诊断,155,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+精神心理科工作台,mental-workbench,/mental-workbench,页面资料,是,脱敏记录,相关住院诊断,155,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+历史数据迁移与上线切换,migration,/migration,页面资料,否,项目定义,迁移批次,10,contracts/openapi.json,
+模型连接与凭据状态,model-connection,/model-connection,页面资料,否,项目定义,内置提供方,5,web/src/vue,内置提供方、模型部署
+模型评估,model-evaluation,/model-evaluation,页面资料,否,项目定义,评测定义,2,contracts/openapi.json,评测定义、内置提供方
+医助模型候选与数据边界,model-routing,/model-routing,页面资料,否,项目定义,模型部署,7,contracts/openapi.json,模型部署、内置提供方
+模型服务与 API 配置,models,/models,页面资料,否,项目定义,内置提供方,5,web/src/vue,内置提供方、模型部署
+腕带核对,neonatal-care,/neonatal-care,页面资料,否,公开样本,新生儿出生记录,1000,CDC/NCHS · OpenIntro births14 · 2014,新生儿出生记录、专科接口定义、ICD-10 编码参考
+新生儿筛查记录,neonatal-evidence,/neonatal-evidence,页面资料,否,公开样本,新生儿出生记录,1000,CDC/NCHS · OpenIntro births14 · 2014,新生儿出生记录、专科接口定义、ICD-10 编码参考
+随访记录,neonatal-followup,/neonatal-followup,页面资料,否,公开样本,新生儿出生记录,1000,CDC/NCHS · OpenIntro births14 · 2014,新生儿出生记录、专科接口定义、ICD-10 编码参考
+新生儿科质控与安全,neonatal-qc,/neonatal-qc,页面资料,否,公开样本,新生儿出生记录,1000,CDC/NCHS · OpenIntro births14 · 2014,新生儿出生记录、专科接口定义、ICD-10 编码参考
+新生儿记录,neonatal-record,/neonatal-record,页面资料,否,公开样本,新生儿出生记录,1000,CDC/NCHS · OpenIntro births14 · 2014,新生儿出生记录、专科接口定义、ICD-10 编码参考
+新生儿治疗执行,neonatal-treatment,/neonatal-treatment,页面资料,否,公开样本,新生儿出生记录,1000,CDC/NCHS · OpenIntro births14 · 2014,新生儿出生记录、专科接口定义、ICD-10 编码参考
+新生儿科工作台,neonatal-workbench,/neonatal-workbench,页面资料,否,公开样本,新生儿出生记录,1000,CDC/NCHS · OpenIntro births14 · 2014,新生儿出生记录、专科接口定义、ICD-10 编码参考
+妇产护理与产后观察,obgyn-care,/obgyn-care,页面资料,否,公开样本,妊娠与分娩,1000,CDC/NCHS · OpenIntro births14 · 2014,妊娠与分娩、专科接口定义、ICD-10 编码参考
+产前检查,obgyn-evidence,/obgyn-evidence,页面资料,否,公开样本,妊娠与分娩,1000,CDC/NCHS · OpenIntro births14 · 2014,妊娠与分娩、专科接口定义、ICD-10 编码参考
+产后随访,obgyn-followup,/obgyn-followup,页面资料,否,公开样本,妊娠与分娩,1000,CDC/NCHS · OpenIntro births14 · 2014,妊娠与分娩、专科接口定义、ICD-10 编码参考
+妇产科质控与安全,obgyn-qc,/obgyn-qc,页面资料,否,公开样本,妊娠与分娩,1000,CDC/NCHS · OpenIntro births14 · 2014,妊娠与分娩、专科接口定义、ICD-10 编码参考
+妇产记录,obgyn-record,/obgyn-record,页面资料,否,公开样本,妊娠与分娩,1000,CDC/NCHS · OpenIntro births14 · 2014,妊娠与分娩、专科接口定义、ICD-10 编码参考
+分娩记录,obgyn-treatment,/obgyn-treatment,页面资料,否,公开样本,妊娠与分娩,1000,CDC/NCHS · OpenIntro births14 · 2014,妊娠与分娩、专科接口定义、ICD-10 编码参考
+妇产科工作台,obgyn-workbench,/obgyn-workbench,页面资料,否,公开样本,妊娠与分娩,1000,CDC/NCHS · OpenIntro births14 · 2014,妊娠与分娩、专科接口定义、ICD-10 编码参考
+门诊会诊、转诊与协同,opd-consult,/opd-consult,页面资料,是,脱敏记录,院外测量记录,2964,hosp/omr,院外测量记录、会诊医嘱
+门诊诊断与问题清单,opd-diagnosis,/opd-diagnosis,页面资料,是,脱敏记录,住院诊断,4506,hosp/diagnoses_icd + d_icd_diagnoses,住院诊断、急诊诊断、院外测量记录
+门诊随访与终诊,opd-followup,/opd-followup,页面资料,是,脱敏记录,院外测量记录,2964,hosp/omr,院外测量记录、随访字段
+门诊医嘱与处方,opd-orders,/opd-orders,页面资料,是,脱敏记录,院外测量记录,2964,hosp/omr,院外测量记录、急诊用药核对、住院处方
+门诊病历工作台,opd-record,/opd-record,页面资料,是,脱敏记录,院外测量记录,2964,hosp/omr,院外测量记录、急诊诊断、住院诊断
+门诊检查检验与结果,opd-results,/opd-results,页面资料,是,脱敏记录,院外测量记录,2964,hosp/omr,院外测量记录、住院检验
+开源发布指标,opensource,/opensource,页面资料,否,项目定义,前端依赖,10,web/package.json,
+生产运行、灾备与停机续运,operations,/operations,页面资料,否,项目定义,配置字段,4,configuration-studios.ts,配置字段、业务配置目录
+眼科护理与术后观察,ophthalmology-care,/ophthalmology-care,页面资料,是,脱敏记录,相关住院诊断,15,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+眼科诊疗证据,ophthalmology-evidence,/ophthalmology-evidence,页面资料,是,脱敏记录,相关住院诊断,15,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+术后随访,ophthalmology-followup,/ophthalmology-followup,页面资料,是,脱敏记录,相关住院诊断,15,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+眼科质控与安全,ophthalmology-qc,/ophthalmology-qc,页面资料,是,脱敏记录,相关住院诊断,15,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+眼科记录,ophthalmology-record,/ophthalmology-record,页面资料,是,脱敏记录,相关住院诊断,15,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+术前核对,ophthalmology-treatment,/ophthalmology-treatment,页面资料,是,脱敏记录,相关住院诊断,15,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+眼科工作台,ophthalmology-workbench,/ophthalmology-workbench,页面资料,是,脱敏记录,相关住院诊断,15,hosp/diagnoses_icd + d_icd_diagnoses,相关住院诊断、专科接口定义、ICD-10 编码参考
+门诊医生工作台,outpatient,/outpatient,页面资料,是,脱敏记录,院外测量记录,2964,hosp/omr,院外测量记录、患者登记
+门诊药房,outpatient-pharmacy,/outpatient-pharmacy,页面资料,是,脱敏记录,急诊用药核对,2764,ed/medrecon,急诊用药核对、急诊药柜记录、发药流程
+PACS 影像调阅,pacs-viewer,/pacs-viewer,页面资料,是,脱敏记录,影像医嘱,812,hosp/poe,
+病理,pathology-workbench,/pathology-workbench,页面资料,是,项目定义,病理病例核对项,10,specialty-execution-workbenches.ts,病理病例核对项、住院操作编码
+知识图谱,pathway-graph,/pathway-graph,页面资料,否,项目目录,临床路径目录,59,V355__seed_pathway_knowledge.sql,临床路径目录、图谱查询
+审核队列,pathway-review,/pathway-review,页面资料,否,项目定义,审核流程,6,contracts/openapi.json,审核流程、临床路径目录
+版本历史,pathway-versions,/pathway-versions,页面资料,否,项目定义,版本管理,5,contracts/openapi.json,版本管理、临床路径目录
+患者合并与可逆撤销,patient-merge,/patient-merge,页面资料,是,脱敏记录,患者登记,100,hosp/patients,患者登记、患者匹配
+患者主索引与身份核验,patient-registry,/patient-registry,页面资料,是,脱敏记录,患者登记,100,hosp/patients,患者登记、住院记录、急诊到离院
+授权患者纵向时间线,patient-timeline,/patient-timeline,页面资料,是,脱敏记录,患者事件,3958,hosp/omr + admissions + ed/edstays,患者事件、院外测量记录、急诊到离院、住院记录、病区流转
+生长发育记录,pediatrics-care,/pediatrics-care,页面资料,否,公开样本,儿童体格测量,2571,CDC/NCHS · NHANES 2017–2018 · DEMO_J + BMX_J,儿童体格测量、专科接口定义、ICD-10 编码参考
+儿科诊疗证据,pediatrics-evidence,/pediatrics-evidence,页面资料,否,公开样本,儿童体格测量,2571,CDC/NCHS · NHANES 2017–2018 · DEMO_J + BMX_J,儿童体格测量、专科接口定义、ICD-10 编码参考
+随访记录,pediatrics-followup,/pediatrics-followup,页面资料,否,公开样本,儿童体格测量,2571,CDC/NCHS · NHANES 2017–2018 · DEMO_J + BMX_J,儿童体格测量、专科接口定义、ICD-10 编码参考
+儿科质控与安全,pediatrics-qc,/pediatrics-qc,页面资料,否,公开样本,儿童体格测量,2571,CDC/NCHS · NHANES 2017–2018 · DEMO_J + BMX_J,儿童体格测量、专科接口定义、ICD-10 编码参考
+儿科记录,pediatrics-record,/pediatrics-record,页面资料,否,公开样本,儿童体格测量,2571,CDC/NCHS · NHANES 2017–2018 · DEMO_J + BMX_J,儿童体格测量、专科接口定义、ICD-10 编码参考
+儿科治疗执行,pediatrics-treatment,/pediatrics-treatment,页面资料,否,公开样本,儿童体格测量,2571,CDC/NCHS · NHANES 2017–2018 · DEMO_J + BMX_J,儿童体格测量、专科接口定义、ICD-10 编码参考
+儿科工作台,pediatrics-workbench,/pediatrics-workbench,页面资料,否,公开样本,儿童体格测量,2571,CDC/NCHS · NHANES 2017–2018 · DEMO_J + BMX_J,儿童体格测量、专科接口定义、ICD-10 编码参考
+医疗质量中心,quality-center,/quality-center,页面资料,否,项目定义,制度选项,3,quality-governance-depth.ts,制度选项、质量管理
+医疗质量与电子病历评级看板,quality-rating,/quality-rating,页面资料,否,项目定义,制度选项,3,quality-governance-depth.ts,制度选项、质量管理
+全院病历中心,record,/record,页面资料,是,脱敏记录,住院记录,275,hosp/admissions,住院记录、急诊到离院、住院诊断、文书版本
+病历 · 专注编辑,record-editor,/record-editor,页面资料,是,脱敏记录,住院诊断,4506,hosp/diagnoses_icd + d_icd_diagnoses,住院诊断、院外测量记录、住院检验、文书版本
+病历质控与审签中心,record-qc,/record-qc,页面资料,否,项目定义,质控能力,3,medical-agents/skills-v1.json,质控能力、文书规则
+病历签署确认,record-sign,/record-sign,页面资料,否,项目定义,签署与验证,2,contracts/openapi.json,签署与验证、操作授权条件
+病历来源与证据中心,record-sources,/record-sources,页面资料,是,脱敏记录,住院检验,4003,hosp/labevents + d_labitems,住院检验、住院诊断、住院操作编码、来源引用
+病历版本与法律证据,record-versions,/record-versions,页面资料,否,项目定义,文书版本,3,contracts/openapi.json,文书版本、来源引用
+Release 门禁与制品发布,release-gates,/release-gates,页面资料,否,项目定义,配置字段,4,configuration-studios.ts,配置字段、业务配置目录
+生殖护理与周期照护,reproductive-care,/reproductive-care,页面资料,否,公开样本,生殖健康研究,100,Gil & Girela · UCI Fertility · 2012,生殖健康研究、专科接口定义、ICD-10 编码参考
+生殖诊疗证据,reproductive-evidence,/reproductive-evidence,页面资料,否,公开样本,生殖健康研究,100,Gil & Girela · UCI Fertility · 2012,生殖健康研究、专科接口定义、ICD-10 编码参考
+妊娠结局,reproductive-followup,/reproductive-followup,页面资料,否,公开样本,生殖健康研究,100,Gil & Girela · UCI Fertility · 2012,生殖健康研究、专科接口定义、ICD-10 编码参考
+生殖医学质控与安全,reproductive-qc,/reproductive-qc,页面资料,否,公开样本,生殖健康研究,100,Gil & Girela · UCI Fertility · 2012,生殖健康研究、专科接口定义、ICD-10 编码参考
+辅助生殖周期记录,reproductive-record,/reproductive-record,页面资料,否,公开样本,生殖健康研究,100,Gil & Girela · UCI Fertility · 2012,生殖健康研究、专科接口定义、ICD-10 编码参考
+胚胎移植记录,reproductive-treatment,/reproductive-treatment,页面资料,否,公开样本,生殖健康研究,100,Gil & Girela · UCI Fertility · 2012,生殖健康研究、专科接口定义、ICD-10 编码参考
+生殖医学工作台,reproductive-workbench,/reproductive-workbench,页面资料,否,公开样本,生殖健康研究,100,Gil & Girela · UCI Fertility · 2012,生殖健康研究、专科接口定义、ICD-10 编码参考
+科研项目与统计中心,research,/research,页面资料,否,样本统计,研究数据表,29,MIMIC-IV 2.2,研究数据表、研究项目
+研究数据集请求,research-dataset,/research-dataset,页面资料,是,样本统计,研究数据表,29,MIMIC-IV 2.2,研究数据表、患者登记、研究项目
+科研统计分析,research-stats,/research-stats,页面资料,否,样本统计,入院类型,9,hosp/admissions,入院类型、历史病区、研究数据表
+规则、时限与提示设计器,rule-center,/rule-center,页面资料,否,项目定义,配置字段,4,configuration-studios.ts,配置字段、业务配置目录
+角色、职责与数据范围设计器,scope-designer,/scope-designer,页面资料,否,项目定义,配置字段,4,configuration-studios.ts,配置字段、业务配置目录
+医助skill库,skill-catalog,/skill-catalog,页面资料,否,项目定义,医助能力,58,medical-agents/skills-v1.json,
+专科支持总览,specialty-center,/specialty-center,页面资料,否,项目目录,专科资料目录,10,公开研究资料 · OpenAPI,
+科室与专科适配工作台,specialty-coverage,/specialty-coverage,页面资料,否,项目目录,专科资料目录,10,公开研究资料 · OpenAPI,专科资料目录、专科支持
+手术,surgery-schedule,/surgery-schedule,页面资料,是,脱敏记录,住院操作编码,722,hosp/procedures_icd + d_icd_procedures,住院操作编码、ICU 操作
+中医护理与辨证施护,tcm-care,/tcm-care,页面资料,否,研究登记,针灸研究登记,25,ClinicalTrials.gov · Acupuncture,针灸研究登记、专科接口定义、中医医助能力
+四诊记录,tcm-evidence,/tcm-evidence,页面资料,否,研究登记,针灸研究登记,25,ClinicalTrials.gov · Acupuncture,针灸研究登记、专科接口定义、中医医助能力
+随访记录,tcm-followup,/tcm-followup,页面资料,否,研究登记,针灸研究登记,25,ClinicalTrials.gov · Acupuncture,针灸研究登记、专科接口定义、中医医助能力
+中医科质控与安全,tcm-qc,/tcm-qc,页面资料,否,研究登记,针灸研究登记,25,ClinicalTrials.gov · Acupuncture,针灸研究登记、专科接口定义、中医医助能力
+中医记录,tcm-record,/tcm-record,页面资料,否,研究登记,针灸研究登记,25,ClinicalTrials.gov · Acupuncture,针灸研究登记、专科接口定义、中医医助能力
+草药处方,tcm-treatment,/tcm-treatment,页面资料,否,研究登记,针灸研究登记,25,ClinicalTrials.gov · Acupuncture,针灸研究登记、专科接口定义、中医医助能力
+中医科工作台,tcm-workbench,/tcm-workbench,页面资料,否,研究登记,针灸研究登记,25,ClinicalTrials.gov · Acupuncture,针灸研究登记、专科接口定义、中医医助能力
+治疗,therapy-workbench,/therapy-workbench,页面资料,是,脱敏记录,静脉治疗医嘱,1003,hosp/poe,静脉治疗医嘱、呼吸治疗医嘱、治疗任务核对项
+医助tool库,tool-catalog,/tool-catalog,页面资料,否,项目定义,医助工具,34,medical-agents/tools-v1.json,
+输血,transfusion,/transfusion,页面资料,是,脱敏记录,血库医嘱,378,hosp/poe,血库医嘱、输血流程
+统一首页与任务中心,unified-home,/unified-home,页面资料,是,样本统计,研究数据表,29,MIMIC-IV 2.2,研究数据表、患者登记、急诊到离院、住院记录
+心内科一病区 · 护理工作台,ward,/ward,页面资料,是,脱敏记录,病区流转,1190,hosp/transfers,病区流转、一般护理医嘱、给药记录、ICU 监护
+流程与状态设计器,workflow,/workflow,页面资料,否,项目定义,配置字段,4,configuration-studios.ts,配置字段、业务配置目录
+急诊患者全景,er-patient-overview,/er-patient-overview,页面资料,是,脱敏记录,预检分诊,222,ed/triage,预检分诊、急诊诊断、急诊到离院、急诊用药核对
+急诊临床时间线,er-clinical-timeline,/er-clinical-timeline,页面资料,是,脱敏记录,急诊事件,2564,ed/edstays + vitalsign + pyxis,急诊事件、急诊生命体征、急诊药柜记录
+急诊安全门禁,er-safety-gates,/er-safety-gates,页面资料,是,脱敏记录,预检分诊,222,ed/triage,预检分诊、急诊用药核对、身份核验
+急诊去向与转运就绪度,er-transfer-readiness,/er-transfer-readiness,页面资料,是,脱敏记录,急诊到离院,222,ed/edstays,急诊到离院、急诊生命体征、急诊诊断
+急诊证据台账,er-evidence-ledger,/er-evidence-ledger,页面资料,是,脱敏记录,急诊事件,2564,ed/edstays + vitalsign + pyxis,急诊事件、预检分诊、急诊生命体征、急诊诊断、急诊药柜记录
+模拟接口,mock-interfaces,/mock-interfaces,页面资料,否,项目定义,接口定义,5,contracts/openapi.json,
+病历版本与法律证据,record-audit-depth-7,/record/documents/:documentId/versions/:versionId/signatures/:signatureId/sources/:sourceId/audit/:auditEventId,所属模块资料,否,项目定义,文书版本,3,contracts/openapi.json,文书版本、来源引用
+病历版本与法律证据,record-source-depth-6,/record/documents/:documentId/versions/:versionId/signatures/:signatureId/sources/:sourceId,所属模块资料,否,项目定义,文书版本,3,contracts/openapi.json,文书版本、来源引用
+病历版本与法律证据,record-signature-depth-5,/record/documents/:documentId/versions/:versionId/signatures/:signatureId,所属模块资料,否,项目定义,文书版本,3,contracts/openapi.json,文书版本、来源引用
+病历版本与法律证据,record-version-depth-4,/record/documents/:documentId/versions/:versionId,所属模块资料,否,项目定义,文书版本,3,contracts/openapi.json,文书版本、来源引用
+医疗质量中心,quality-center-depth-5,/quality-center/initiatives/:parentId/actions,所属模块资料,否,项目定义,制度选项,3,quality-governance-depth.ts,制度选项、质量管理
+医疗质量中心,quality-center-depth-6,/quality-center/initiatives/:parentId/evidence,所属模块资料,否,项目定义,制度选项,3,quality-governance-depth.ts,制度选项、质量管理
+医疗质量中心,quality-center-depth-7,/quality-center/initiatives/:parentId/reviews,所属模块资料,否,项目定义,制度选项,3,quality-governance-depth.ts,制度选项、质量管理
+院科病历质控与整改,department-qc-depth-5,/department-qc/cases/:parentId/actions,所属模块资料,否,项目定义,制度选项,5,quality-governance-depth.ts,制度选项、质量管理
+院科病历质控与整改,department-qc-depth-6,/department-qc/cases/:parentId/evidence,所属模块资料,否,项目定义,制度选项,5,quality-governance-depth.ts,制度选项、质量管理
+院科病历质控与整改,department-qc-depth-7,/department-qc/cases/:parentId/reviews,所属模块资料,否,项目定义,制度选项,5,quality-governance-depth.ts,制度选项、质量管理
+医疗质量与电子病历评级看板,quality-rating-depth-5,/quality-rating/assessments/:parentId/actions,所属模块资料,否,项目定义,制度选项,3,quality-governance-depth.ts,制度选项、质量管理
+医疗质量与电子病历评级看板,quality-rating-depth-6,/quality-rating/assessments/:parentId/evidence,所属模块资料,否,项目定义,制度选项,3,quality-governance-depth.ts,制度选项、质量管理
+医疗质量与电子病历评级看板,quality-rating-depth-7,/quality-rating/assessments/:parentId/reviews,所属模块资料,否,项目定义,制度选项,3,quality-governance-depth.ts,制度选项、质量管理
+院感、传染病与不良事件,infection-events-depth-5,/infection-events/clues/:parentId/actions,所属模块资料,是,脱敏记录,微生物检验,857,hosp/microbiologyevents,微生物检验、制度选项
+院感、传染病与不良事件,infection-events-depth-6,/infection-events/clues/:parentId/evidence,所属模块资料,是,脱敏记录,微生物检验,857,hosp/microbiologyevents,微生物检验、制度选项
+院感、传染病与不良事件,infection-events-depth-7,/infection-events/clues/:parentId/reviews,所属模块资料,是,脱敏记录,微生物检验,857,hosp/microbiologyevents,微生物检验、制度选项
+临床资质与医疗授权中心,credentials-depth-5,/credentials/grants/:parentId/actions,所属模块资料,否,项目定义,制度选项,4,quality-governance-depth.ts,制度选项、质量管理
+临床资质与医疗授权中心,credentials-depth-6,/credentials/grants/:parentId/evidence,所属模块资料,否,项目定义,制度选项,4,quality-governance-depth.ts,制度选项、质量管理
+临床资质与医疗授权中心,credentials-depth-7,/credentials/grants/:parentId/reviews,所属模块资料,否,项目定义,制度选项,4,quality-governance-depth.ts,制度选项、质量管理
+用户、人员与账户管理,administration-workforce-deep-detail,/admin/users/:personId/:section?/:roleAssignmentId?/:auditSection?/:eventId?,所属模块资料,否,项目定义,人员管理,5,contracts/openapi.json,
+病历版本与法律证据,record-document-depth-3,/record/documents/:documentId,所属模块资料,否,项目定义,文书版本,3,contracts/openapi.json,文书版本、来源引用
+医疗质量中心,quality-initiative-detail,/quality-center/initiatives/:itemId,所属模块资料,否,项目定义,制度选项,3,quality-governance-depth.ts,制度选项、质量管理
+院科病历质控与整改,department-qc-case-detail,/department-qc/cases/:itemId,所属模块资料,否,项目定义,制度选项,5,quality-governance-depth.ts,制度选项、质量管理
+医疗质量与电子病历评级看板,quality-rating-assessment-detail,/quality-rating/assessments/:assessmentId,所属模块资料,否,项目定义,制度选项,3,quality-governance-depth.ts,制度选项、质量管理
+院感、传染病与不良事件,infection-event-clue-detail,/infection-events/clues/:eventId,所属模块资料,是,脱敏记录,微生物检验,857,hosp/microbiologyevents,微生物检验、制度选项
+临床资质与医疗授权中心,credential-grant-detail,/credentials/grants/:credentialId,所属模块资料,否,项目定义,制度选项,4,quality-governance-depth.ts,制度选项、质量管理
+模拟接口,mock-interface-run-evidence,/mock-interfaces/:workbenchId/profiles/:profileKey/scenarios/:scenario/runs/:runId/evidence,所属模块资料,否,项目定义,接口定义,5,contracts/openapi.json,
+模拟接口,mock-interface-run-detail,/mock-interfaces/:workbenchId/profiles/:profileKey/scenarios/:scenario/runs/:runId,所属模块资料,否,项目定义,接口定义,5,contracts/openapi.json,
+模拟接口,mock-interface-runs,/mock-interfaces/:workbenchId/profiles/:profileKey/scenarios/:scenario/runs,所属模块资料,否,项目定义,接口定义,5,contracts/openapi.json,
+模拟接口,mock-interface-scenario,/mock-interfaces/:workbenchId/profiles/:profileKey/scenarios/:scenario,所属模块资料,否,项目定义,接口定义,5,contracts/openapi.json,
+模拟接口,mock-interface-profile,/mock-interfaces/:workbenchId/profiles/:profileKey,所属模块资料,否,项目定义,接口定义,5,contracts/openapi.json,
+病案资产与共享文档中心,archive-assets-depth-5,/archive-assets/:parentId/actions,所属模块资料,是,项目定义,制度选项,4,quality-governance-depth.ts,制度选项、资产目录、住院记录
+病案资产与共享文档中心,archive-assets-depth-6,/archive-assets/:parentId/evidence,所属模块资料,是,项目定义,制度选项,4,quality-governance-depth.ts,制度选项、资产目录、住院记录
+病案资产与共享文档中心,archive-assets-depth-7,/archive-assets/:parentId/reviews,所属模块资料,是,项目定义,制度选项,4,quality-governance-depth.ts,制度选项、资产目录、住院记录
+流程与状态设计器,business-configuration-deep-detail,/business-config/:module/:configId?/:section?/:executionId?/:evidenceId?/:auditId?,所属模块资料,否,项目定义,配置字段,4,configuration-studios.ts,配置字段、业务配置目录
+集成消息追踪与业务对账,integration-message-detail,/integration-messages/:messageId,所属模块资料,否,项目定义,系统事件定义,2,contracts/governance.source.json,系统事件定义、消息处理
+设备监护,device-detail,/device-monitoring/:deviceCode,所属模块资料,是,脱敏记录,ICU 监护,1536,icu/chartevents + d_items,ICU 监护、ICU 入出记录、设备接口
+科研项目与统计中心,research-project-detail,/research/:projectId,所属模块资料,否,样本统计,研究数据表,29,MIMIC-IV 2.2,研究数据表、研究项目
+病案资产与共享文档中心,archive-asset-detail,/archive-assets/:assetId,所属模块资料,是,项目定义,制度选项,4,quality-governance-depth.ts,制度选项、资产目录、住院记录
+模拟接口,mock-interface-workbench,/mock-interfaces/:workbenchId,所属模块资料,否,项目定义,接口定义,5,contracts/openapi.json,

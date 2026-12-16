@@ -1,0 +1,208 @@
+﻿页面,标识,路径,组件,请求数,异常状态,资料,首项资料条数,页面表格行数,警告数,空状态元素数
+质量改进项目,quality-initiatives,/quality-center/initiatives,content admin-content vue-native-page,2,,quality-governance-depth.ts,3,0,0,1
+院科质控个案,department-qc-cases,/department-qc/cases,content admin-content vue-native-page,0,,quality-governance-depth.ts,5,0,0,1
+评级评估,quality-rating-assessments,/quality-rating/assessments,content admin-content vue-native-page,2,,quality-governance-depth.ts,3,16,0,0
+院感线索,infection-event-clues,/infection-events/clues,content admin-content vue-native-page,3,,hosp/microbiologyevents,857,0,0,1
+资质授权,credential-grants,/credentials/grants,content admin-content vue-native-page,2,,quality-governance-depth.ts,4,21,0,0
+病历版本差异,record-diff,/record-diff,content vue-native-page,3,,contracts/openapi.json,1,0,0,0
+系统管理工作台,admin,/admin,content admin-content vue-native-page admin-overview-page,30,,configuration-studios.ts,16,4,0,1
+管理审计与权限复核,admin-audit,/admin-audit,content vue-native-page,4,,contracts/openapi.json,2,20,0,0
+认证与账户安全策略,admin-auth,/admin-auth,content admin-content vue-native-page,7,,contracts/openapi.json,3,3,0,0
+字典、术语与值集中心,admin-dictionaries,/admin-dictionaries,content admin-content vue-native-page,17,,hosp/d_labitems,1622,15,0,0
+通知调度与批量任务,admin-jobs,/admin-jobs,content admin-content vue-native-page,4,,configuration-studios.ts,7,4,0,1
+医院主数据管理,admin-master-data,/admin-master-data,content admin-content vue-native-page,3,,hosp/d_labitems,1622,15,0,0
+组织机构与工作单元,admin-org,/admin-org,content admin-content vue-native-page organization-admin-page,1,,hosp/transfers,31,15,0,0
+系统参数与功能开关,admin-parameters,/admin-parameters,content vue-native-page config-studio,2,,configuration-studios.ts,6,5,0,0
+权限策略与访问模拟,admin-permissions,/admin-permissions,content admin-content vue-native-page permission-admin-page,3,,contracts/governance.source.json,10,19,0,0
+角色、工作组与职责分离,admin-roles,/admin-roles,content admin-content vue-native-page roles-admin-page,4,,contracts/openapi.json,2,29,0,0
+模板、编号与输出管理,admin-templates,/admin-templates,content admin-content vue-native-page template-admin-page,1,,contracts/openapi.json,5,10,0,0
+用户、人员与账户管理,admin-users,/admin-users,content admin-content vue-native-page,3,,contracts/openapi.json,5,15,0,0
+入院、病区与床位管理,admission-bed,/admission-bed,content vue-native-page admission-bed-page,5,,hosp/transfers,1190,0,0,0
+医助运行证据采集,agent,/agent,content admin-content vue-native-page ai-evidence-capture,4,,contracts/openapi.json,5,23,0,1
+医助agent设计与编排,agent-catalog,/agent-catalog,content admin-content vue-native-page,4,,contracts/governance.source.json,5,14,0,0
+医助团队与能力工具编排,agent-compose,/agent-compose,content vue-native-page config-studio,2,,configuration-studios.ts,6,1,0,0
+医助诊疗范围策略,agent-context,/agent-context,content vue-native-page config-studio,1,,configuration-studios.ts,5,1,0,0
+医助评测与发布审核,agent-evals,/agent-evals,content vue-native-page config-studio,1,,configuration-studios.ts,7,19,0,0
+AI医助 EVA,ai-assistant,/ai-assistant,content vue-native-page xiaonan-harness-page,6,,hosp/patients,100,0,0,0
+医助运行证据采集,ai-capture,/ai-capture,content admin-content vue-native-page ai-evidence-capture,4,,contracts/openapi.json,5,23,0,1
+AI 中心（规划页）,ai-center,/ai-center,content vue-boundary-page,0,,medical-agents/skills-v1.json,58,0,0,0
+主动提醒详情,ai-reminder-detail,/ai-reminder-detail,content admin-content vue-native-page,9,,contracts/openapi.json,4,7,0,0
+医助运行监测,aiops,/aiops,content admin-content vue-native-page,5,,contracts/openapi.json,6,38,0,1
+麻醉,anesthesia-workbench,/anesthesia-workbench,content vue-native-page execution-queue-page,2,,specialty-execution-workbenches.ts,11,16,0,0
+预约挂号与就诊队列,appointment-registration,/appointment-registration,content admin-content vue-native-page,3,,hosp/omr,2964,23,0,1
+病案资产与共享文档中心,archive-assets,/archive-assets,content vue-native-page archive-prototype-page,4,,quality-governance-depth.ts,4,1,0,0
+病案借阅、复制与对外提供,archive-borrow,/archive-borrow,content vue-native-page archive-prototype-page,3,,contracts/openapi.json,3,2,0,0
+病案目录与完整性,archive-catalog,/archive-catalog,content vue-native-page archive-prototype-page,2,,hosp/admissions,275,1,0,0
+病案完整性、签名与长期验真,archive-integrity,/archive-integrity,content vue-native-page archive-prototype-page,4,,contracts/openapi.json,2,0,0,0
+病案长期保存与恢复验证,archive-preservation,/archive-preservation,content vue-native-page archive-prototype-page,2,,contracts/openapi.json,1,1,0,0
+纸质病历扫描与智能编目,archive-scan,/archive-scan,content vue-native-page archive-prototype-page,2,,contracts/openapi.json,2,0,0,0
+病案资产证据详情,asset-detail,/asset-detail,content vue-native-page archive-content,3,,contracts/openapi.json,17,1,0,0
+备份恢复与完整性报告,backup,/backup,content vue-native-page config-studio,2,,configuration-studios.ts,5,1,0,0
+费用结算,billing,/billing,content vue-native-page execution-queue-page,2,,hosp/hcpcsevents,61,52,0,0
+能力包与灰度发布,capability-pack,/capability-pack,content admin-content vue-native-page,6,,contracts/openapi.json,6,17,0,0
+执行总览,care-operations,/care-operations,content vue-native-page execution-queue-page,2,,hosp/emar,1699,52,0,0
+临床业务门户,clinical,/clinical,content vue-native-page clinical-portal-page,21,,hosp/patients,100,0,0,0
+统一临床任务与临床路径,clinical-tasks,/clinical-tasks,content vue-native-page task-center-page,9,,contracts/openapi.json,10,1,0,0
+研究队列构建器,cohort-builder,/cohort-builder,content admin-content vue-native-page,2,,hosp/patients,100,8,0,0
+配置差异、审批与灰度发布,config-release,/config-release,content vue-native-page config-studio,2,,configuration-studios.ts,4,1,0,0
+配置包升级与冲突处理,config-upgrade,/config-upgrade,content vue-native-page config-studio,1,,configuration-studios.ts,4,1,0,0
+临床资质与医疗授权中心,credentials,/credentials,content vue-native-page credentials-overview-page,2,,quality-governance-depth.ts,4,8,0,0
+数据总览,data-center,/data-center,content vue-native-page data-overview-page,17,,MIMIC-IV 2.2,29,0,0,0
+全院数据质量与问题工单,data-quality,/data-quality,content admin-content vue-native-page data-quality-page,3,,MIMIC-IV 2.2,217,6,0,0
+口腔护理与术后观察,dental-care,/dental-care,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,1,1,0,0
+口腔诊疗证据,dental-evidence,/dental-evidence,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,1,1,0,0
+随访记录,dental-followup,/dental-followup,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,1,1,0,0
+口腔科质控与安全,dental-qc,/dental-qc,content admin-content vue-native-page,5,,hosp/diagnoses_icd + d_icd_diagnoses,1,1,0,0
+口腔记录,dental-record,/dental-record,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,1,1,0,0
+口腔治疗记录,dental-treatment,/dental-treatment,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,1,1,0,0
+口腔科工作台,dental-workbench,/dental-workbench,content admin-content vue-native-page,2,,hosp/diagnoses_icd + d_icd_diagnoses,1,6,0,0
+院科病历质控与整改,department-qc,/department-qc,content vue-native-page quality-overview-page,2,,quality-governance-depth.ts,5,3,0,0
+皮肤护理与创面观察,dermatology-care,/dermatology-care,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,26,1,0,0
+皮肤诊疗证据,dermatology-evidence,/dermatology-evidence,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,26,1,0,0
+生物制剂随访,dermatology-followup,/dermatology-followup,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,26,1,0,0
+皮肤科质控与安全,dermatology-qc,/dermatology-qc,content admin-content vue-native-page,5,,hosp/diagnoses_icd + d_icd_diagnoses,26,1,0,0
+皮肤科记录,dermatology-record,/dermatology-record,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,26,1,0,0
+生物制剂筛查,dermatology-treatment,/dermatology-treatment,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,26,1,0,0
+皮肤科工作台,dermatology-workbench,/dermatology-workbench,content admin-content vue-native-page,2,,hosp/diagnoses_icd + d_icd_diagnoses,26,6,0,0
+设备监护,device-monitoring,/device-monitoring,content vue-native-page execution-queue-page,2,,icu/chartevents + d_items,1536,16,0,0
+医疗设备目录与接入状态,devices,/devices,content admin-content vue-native-page,3,,contracts/openapi.json,7,4,0,0
+急诊工作台,emergency,/emergency,content vue-native-page emergency-workspace-page,10,,ed/edstays,222,0,0,0
+紧急访问,emergency-access,/emergency-access,content emergency-access-page vue-native-page,1,,contracts/openapi.json,5,0,0,0
+气道风险交接,ent-care,/ent-care,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,4,1,0,0
+耳鼻喉诊疗证据,ent-evidence,/ent-evidence,content admin-content vue-native-page,131,,hosp/diagnoses_icd + d_icd_diagnoses,4,1,0,0
+随访记录,ent-followup,/ent-followup,content admin-content vue-native-page,4,,hosp/diagnoses_icd + d_icd_diagnoses,4,1,0,0
+耳鼻咽喉科质控与安全,ent-qc,/ent-qc,content admin-content vue-native-page,5,,hosp/diagnoses_icd + d_icd_diagnoses,4,1,0,0
+耳鼻喉记录,ent-record,/ent-record,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,4,1,0,0
+耳鼻喉治疗执行,ent-treatment,/ent-treatment,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,4,1,0,0
+耳鼻咽喉科工作台,ent-workbench,/ent-workbench,content admin-content vue-native-page,2,,hosp/diagnoses_icd + d_icd_diagnoses,4,6,0,0
+急诊会诊、交接与转运,er-handoff,/er-handoff,content admin-content vue-native-page emergency-crud-page,9,,ed/edstays,222,0,0,0
+急诊护理、输液与执行,er-nursing,/er-nursing,content admin-content vue-native-page emergency-crud-page,10,,ed/vitalsign,1038,3,0,0
+急诊抢救留观与去向,er-observation,/er-observation,content admin-content vue-native-page emergency-crud-page,6,,ed/edstays,222,1,0,0
+急诊病历与抢救记录,er-record,/er-record,content admin-content vue-native-page emergency-crud-page,9,,ed/diagnosis,545,0,0,0
+急诊预检分诊与分区,er-triage,/er-triage,content admin-content vue-native-page emergency-crud-page,6,,ed/triage,222,10,0,0
+表单与病历模板设计器,form-designer,/form-designer,content vue-native-page bc-page,3,,configuration-studios.ts,4,0,0,0
+检查影像,imaging-workbench,/imaging-workbench,content vue-native-page execution-queue-page,2,,hosp/poe,812,51,0,0
+院感、传染病与不良事件,infection-events,/infection-events,content vue-native-page quality-overview-page,2,,hosp/microbiologyevents,857,3,0,0
+住院医生工作站,inpatient,/inpatient,content vue-native-page,7,,hosp/admissions,275,4,0,0
+住院病程与文书中心,inpatient-course,/inpatient-course,content vue-native-page inpatient-journey-page,4,,hosp/transfers,1190,4,0,0
+出院病历与病案归档闭环,inpatient-discharge,/inpatient-discharge,content vue-native-page inpatient-journey-page,0,,hosp/admissions,275,0,0,0
+住院病历 · 专注编辑,inpatient-doc-editor,/inpatient-doc-editor,content vue-native-page,5,,hosp/diagnoses_icd + d_icd_diagnoses,4506,0,0,0
+住院病历质控与分级审签,inpatient-doc-qc,/inpatient-doc-qc,content vue-native-page,0,,contracts/openapi.json,2,0,0,0
+住院文书版本与查房证据,inpatient-doc-versions,/inpatient-doc-versions,content vue-native-page inpatient-journey-page,5,,contracts/openapi.json,3,0,0,0
+住院患者总览,inpatient-overview,/inpatient-overview,content vue-native-page inpatient-journey-page,0,,hosp/admissions,275,4,0,0
+住院药房,inpatient-pharmacy,/inpatient-pharmacy,content vue-native-page execution-queue-page,2,,hosp/prescriptions,2974,16,0,0
+安装向导与首次健康检查,install,/install,content vue-native-page config-studio,2,,configuration-studios.ts,4,1,0,0
+外部系统集成与互操作中心,integration,/integration,content vue-native-page,6,,contracts/governance.source.json,2,0,0,0
+连接器目录与能力卡,integration-connectors,/integration-connectors,content vue-native-page data-center-catalog-page,2,,contracts/openapi.json,5,0,0,0
+字段映射与历史迁移转换,integration-mapping,/integration-mapping,content admin-content vue-native-page,3,,contracts/openapi.json,3,4,0,0
+集成消息追踪与业务对账,integration-messages,/integration-messages,content admin-content vue-native-page,5,,contracts/governance.source.json,2,0,0,2
+住院查房、会诊与协同,ip-consult,/ip-consult,content vue-native-page inpatient-consult-page,3,,hosp/poe,537,0,0,0
+住院医嘱与用药中心,ip-orders,/ip-orders,content vue-native-page,2,,hosp/poe,1351,0,0,0
+住院临床路径执行中心,ip-pathway,/ip-pathway,content vue-native-page pathway-page,3,,V355__seed_pathway_knowledge.sql,59,0,0,0
+住院检查检验与危急值,ip-results,/ip-results,content vue-native-page,4,,hosp/labevents + d_labitems,4003,0,0,0
+路径知识库,knowledge-center,/knowledge-center,content vue-native-page,3,,V355__seed_pathway_knowledge.sql,59,0,0,0
+检验,lab-workbench,/lab-workbench,content vue-native-page execution-queue-page,2,,hosp/labevents + d_labitems,4003,39,0,0
+LIS 检验报告调阅,lis-report,/lis-report,content vue-native-page,2,,hosp/labevents + d_labitems,4003,1,0,0
+登录、锁屏恢复与工作上下文,login-context,/login,登录表单,1,,登录验证通过,,,,
+心理危机交接,mental-care,/mental-care,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,155,1,0,0
+精神心理诊疗证据,mental-evidence,/mental-evidence,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,155,1,0,0
+危机随访,mental-followup,/mental-followup,content admin-content vue-native-page,4,,hosp/diagnoses_icd + d_icd_diagnoses,155,1,0,0
+精神心理科质控与安全,mental-qc,/mental-qc,content admin-content vue-native-page,5,,hosp/diagnoses_icd + d_icd_diagnoses,155,1,0,0
+精神心理健康记录,mental-record,/mental-record,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,155,1,0,0
+精神心理治疗执行,mental-treatment,/mental-treatment,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,155,1,0,0
+精神心理科工作台,mental-workbench,/mental-workbench,content admin-content vue-native-page,2,,hosp/diagnoses_icd + d_icd_diagnoses,155,6,0,0
+历史数据迁移与上线切换,migration,/migration,content admin-content vue-native-page migration-page,3,,contracts/openapi.json,10,23,0,0
+模型连接与凭据状态,model-connection,/model-connection,content admin-content vue-native-page,2,,web/src/vue,5,8,0,0
+模型评估,model-evaluation,/model-evaluation,content admin-content vue-native-page,3,,contracts/openapi.json,2,0,0,1
+医助模型候选与数据边界,model-routing,/model-routing,content admin-content vue-native-page,4,,contracts/openapi.json,7,8,0,0
+模型服务与 API 配置,models,/models,content admin-content vue-native-page,2,,web/src/vue,5,2,0,0
+腕带核对,neonatal-care,/neonatal-care,content admin-content vue-native-page,3,,CDC/NCHS · OpenIntro births14 · 2014,1000,1,0,0
+新生儿筛查记录,neonatal-evidence,/neonatal-evidence,content admin-content vue-native-page,3,,CDC/NCHS · OpenIntro births14 · 2014,1000,1,0,0
+随访记录,neonatal-followup,/neonatal-followup,content admin-content vue-native-page,3,,CDC/NCHS · OpenIntro births14 · 2014,1000,1,0,0
+新生儿科质控与安全,neonatal-qc,/neonatal-qc,content admin-content vue-native-page,5,,CDC/NCHS · OpenIntro births14 · 2014,1000,1,0,0
+新生儿记录,neonatal-record,/neonatal-record,content admin-content vue-native-page,3,,CDC/NCHS · OpenIntro births14 · 2014,1000,1,0,0
+新生儿治疗执行,neonatal-treatment,/neonatal-treatment,content admin-content vue-native-page,3,,CDC/NCHS · OpenIntro births14 · 2014,1000,1,0,0
+新生儿科工作台,neonatal-workbench,/neonatal-workbench,content admin-content vue-native-page,2,,CDC/NCHS · OpenIntro births14 · 2014,1000,6,0,0
+妇产护理与产后观察,obgyn-care,/obgyn-care,content admin-content vue-native-page,3,,CDC/NCHS · OpenIntro births14 · 2014,1000,1,0,0
+产前检查,obgyn-evidence,/obgyn-evidence,content admin-content vue-native-page,3,,CDC/NCHS · OpenIntro births14 · 2014,1000,1,0,0
+产后随访,obgyn-followup,/obgyn-followup,content admin-content vue-native-page,3,,CDC/NCHS · OpenIntro births14 · 2014,1000,1,0,0
+妇产科质控与安全,obgyn-qc,/obgyn-qc,content admin-content vue-native-page,5,,CDC/NCHS · OpenIntro births14 · 2014,1000,1,0,0
+妇产记录,obgyn-record,/obgyn-record,content admin-content vue-native-page,3,,CDC/NCHS · OpenIntro births14 · 2014,1000,1,0,0
+分娩记录,obgyn-treatment,/obgyn-treatment,content admin-content vue-native-page,3,,CDC/NCHS · OpenIntro births14 · 2014,1000,1,0,0
+妇产科工作台,obgyn-workbench,/obgyn-workbench,content admin-content vue-native-page,2,,CDC/NCHS · OpenIntro births14 · 2014,1000,6,0,0
+门诊会诊、转诊与协同,opd-consult,/opd-consult,content admin-content vue-native-page,3,,hosp/omr,2964,2,0,0
+门诊诊断与问题清单,opd-diagnosis,/opd-diagnosis,content vue-native-page,132,,hosp/diagnoses_icd + d_icd_diagnoses,4506,0,0,0
+门诊随访与终诊,opd-followup,/opd-followup,content vue-native-page,4,,hosp/omr,2964,5,0,0
+门诊医嘱与处方,opd-orders,/opd-orders,content vue-native-page,2,,hosp/omr,2964,0,0,0
+门诊病历工作台,opd-record,/opd-record,content vue-native-page,3,,hosp/omr,2964,0,0,1
+门诊检查检验与结果,opd-results,/opd-results,content vue-native-page,4,,hosp/omr,2964,0,0,0
+开源发布指标,opensource,/opensource,content admin-content vue-native-page,4,,web/package.json,10,0,0,2
+生产运行、灾备与停机续运,operations,/operations,content vue-native-page config-studio,2,,configuration-studios.ts,4,1,0,0
+眼科护理与术后观察,ophthalmology-care,/ophthalmology-care,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,15,1,0,0
+眼科诊疗证据,ophthalmology-evidence,/ophthalmology-evidence,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,15,1,0,0
+术后随访,ophthalmology-followup,/ophthalmology-followup,content admin-content vue-native-page,4,,hosp/diagnoses_icd + d_icd_diagnoses,15,1,0,0
+眼科质控与安全,ophthalmology-qc,/ophthalmology-qc,content admin-content vue-native-page,5,,hosp/diagnoses_icd + d_icd_diagnoses,15,1,0,0
+眼科记录,ophthalmology-record,/ophthalmology-record,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,15,1,0,0
+术前核对,ophthalmology-treatment,/ophthalmology-treatment,content admin-content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,15,1,0,0
+眼科工作台,ophthalmology-workbench,/ophthalmology-workbench,content admin-content vue-native-page,2,,hosp/diagnoses_icd + d_icd_diagnoses,15,6,0,0
+门诊医生工作台,outpatient,/outpatient,content vue-native-page outpatient-workspace-page,9,,hosp/omr,2964,0,0,0
+门诊药房,outpatient-pharmacy,/outpatient-pharmacy,content vue-native-page execution-queue-page,2,,ed/medrecon,2764,36,0,0
+PACS 影像调阅,pacs-viewer,/pacs-viewer,content vue-native-page,2,,hosp/poe,812,0,0,1
+病理,pathology-workbench,/pathology-workbench,content vue-native-page execution-queue-page,2,,specialty-execution-workbenches.ts,10,1,0,0
+知识图谱,pathway-graph,/pathway-graph,content vue-native-page,2,,V355__seed_pathway_knowledge.sql,59,8,0,0
+审核队列,pathway-review,/pathway-review,content vue-native-page,2,,contracts/openapi.json,6,0,0,0
+版本历史,pathway-versions,/pathway-versions,content vue-native-page,3,,contracts/openapi.json,5,0,0,0
+患者合并与可逆撤销,patient-merge,/patient-merge,content admin-content vue-native-page mpi-page,2,,hosp/patients,100,0,0,0
+患者主索引与身份核验,patient-registry,/patient-registry,content admin-content vue-native-page mpi-page,1,,hosp/patients,100,1,0,0
+授权患者纵向时间线,patient-timeline,/patient-timeline,content vue-native-page patient-timeline-page,2,,hosp/omr + admissions + ed/edstays,3958,0,0,0
+生长发育记录,pediatrics-care,/pediatrics-care,content admin-content vue-native-page,3,,CDC/NCHS · NHANES 2017–2018 · DEMO_J + BMX_J,2571,1,0,0
+儿科诊疗证据,pediatrics-evidence,/pediatrics-evidence,content admin-content vue-native-page,3,,CDC/NCHS · NHANES 2017–2018 · DEMO_J + BMX_J,2571,1,0,0
+随访记录,pediatrics-followup,/pediatrics-followup,content admin-content vue-native-page,3,,CDC/NCHS · NHANES 2017–2018 · DEMO_J + BMX_J,2571,1,0,0
+儿科质控与安全,pediatrics-qc,/pediatrics-qc,content admin-content vue-native-page,5,,CDC/NCHS · NHANES 2017–2018 · DEMO_J + BMX_J,2571,1,0,0
+儿科记录,pediatrics-record,/pediatrics-record,content admin-content vue-native-page,3,,CDC/NCHS · NHANES 2017–2018 · DEMO_J + BMX_J,2571,1,0,0
+儿科治疗执行,pediatrics-treatment,/pediatrics-treatment,content admin-content vue-native-page,3,,CDC/NCHS · NHANES 2017–2018 · DEMO_J + BMX_J,2571,1,0,0
+儿科工作台,pediatrics-workbench,/pediatrics-workbench,content admin-content vue-native-page,2,,CDC/NCHS · NHANES 2017–2018 · DEMO_J + BMX_J,2571,6,0,0
+医疗质量中心,quality-center,/quality-center,content vue-native-page quality-center-page,7,,quality-governance-depth.ts,3,4,0,0
+医疗质量与电子病历评级看板,quality-rating,/quality-rating,content vue-native-page quality-overview-page,2,,quality-governance-depth.ts,3,3,0,0
+全院病历中心,record,/record,content vue-native-page,3,,hosp/admissions,275,10,0,0
+病历 · 专注编辑,record-editor,/record-editor,content vue-native-page,3,,hosp/diagnoses_icd + d_icd_diagnoses,4506,0,0,0
+病历质控与审签中心,record-qc,/record-qc,content vue-native-page,3,,medical-agents/skills-v1.json,3,1,0,0
+病历签署确认,record-sign,/record-sign,content vue-native-page,0,,contracts/openapi.json,2,1,0,0
+病历来源与证据中心,record-sources,/record-sources,content vue-native-page,3,,hosp/labevents + d_labitems,4003,0,0,0
+病历版本与法律证据,record-versions,/record-versions,content vue-native-page,5,,contracts/openapi.json,3,0,0,0
+Release 门禁与制品发布,release-gates,/release-gates,content vue-native-page config-studio,2,,configuration-studios.ts,4,1,0,0
+生殖护理与周期照护,reproductive-care,/reproductive-care,content admin-content vue-native-page,3,,Gil & Girela · UCI Fertility · 2012,100,1,0,0
+生殖诊疗证据,reproductive-evidence,/reproductive-evidence,content admin-content vue-native-page,3,,Gil & Girela · UCI Fertility · 2012,100,1,0,0
+妊娠结局,reproductive-followup,/reproductive-followup,content admin-content vue-native-page,4,,Gil & Girela · UCI Fertility · 2012,100,1,0,0
+生殖医学质控与安全,reproductive-qc,/reproductive-qc,content admin-content vue-native-page,5,,Gil & Girela · UCI Fertility · 2012,100,1,0,0
+辅助生殖周期记录,reproductive-record,/reproductive-record,content admin-content vue-native-page,3,,Gil & Girela · UCI Fertility · 2012,100,1,0,0
+胚胎移植记录,reproductive-treatment,/reproductive-treatment,content admin-content vue-native-page,4,,Gil & Girela · UCI Fertility · 2012,100,1,0,0
+生殖医学工作台,reproductive-workbench,/reproductive-workbench,content admin-content vue-native-page,2,,Gil & Girela · UCI Fertility · 2012,100,6,0,0
+科研项目与统计中心,research,/research,content admin-content vue-native-page,2,,MIMIC-IV 2.2,29,2,0,0
+研究数据集请求,research-dataset,/research-dataset,content admin-content vue-native-page,3,,MIMIC-IV 2.2,29,6,0,0
+科研统计分析,research-stats,/research-stats,content vue-native-page research-stats-page,2,,hosp/admissions,9,0,0,0
+规则、时限与提示设计器,rule-center,/rule-center,content vue-native-page bc-page,3,,configuration-studios.ts,4,0,0,0
+角色、职责与数据范围设计器,scope-designer,/scope-designer,content vue-native-page bc-page,2,,configuration-studios.ts,4,0,0,0
+医助skill库,skill-catalog,/skill-catalog,content admin-content vue-native-page,2,,medical-agents/skills-v1.json,58,48,0,0
+专科支持总览,specialty-center,/specialty-center,content admin-content vue-native-page,2,,公开研究资料 · OpenAPI,10,10,0,0
+科室与专科适配工作台,specialty-coverage,/specialty-coverage,content vue-native-page specialty-page,2,,公开研究资料 · OpenAPI,10,0,0,0
+手术,surgery-schedule,/surgery-schedule,content vue-native-page execution-queue-page,2,,hosp/procedures_icd + d_icd_procedures,722,16,0,0
+中医护理与辨证施护,tcm-care,/tcm-care,content admin-content vue-native-page,3,,ClinicalTrials.gov · Acupuncture,25,1,0,0
+四诊记录,tcm-evidence,/tcm-evidence,content admin-content vue-native-page,3,,ClinicalTrials.gov · Acupuncture,25,1,0,0
+随访记录,tcm-followup,/tcm-followup,content admin-content vue-native-page,3,,ClinicalTrials.gov · Acupuncture,25,1,0,0
+中医科质控与安全,tcm-qc,/tcm-qc,content admin-content vue-native-page,5,,ClinicalTrials.gov · Acupuncture,25,1,0,0
+中医记录,tcm-record,/tcm-record,content admin-content vue-native-page,3,,ClinicalTrials.gov · Acupuncture,25,1,0,0
+草药处方,tcm-treatment,/tcm-treatment,content admin-content vue-native-page,3,,ClinicalTrials.gov · Acupuncture,25,1,0,0
+中医科工作台,tcm-workbench,/tcm-workbench,content admin-content vue-native-page,2,,ClinicalTrials.gov · Acupuncture,25,6,0,0
+治疗,therapy-workbench,/therapy-workbench,content vue-native-page execution-queue-page,2,,hosp/poe,1003,1,0,0
+医助tool库,tool-catalog,/tool-catalog,content admin-content vue-native-page,2,,medical-agents/tools-v1.json,34,38,0,0
+输血,transfusion,/transfusion,content vue-native-page execution-queue-page,2,,hosp/poe,378,6,0,0
+统一首页与任务中心,unified-home,/unified-home,content vue-native-page unified-home-page,6,,MIMIC-IV 2.2,29,0,0,0
+心内科一病区 · 护理工作台,ward,/ward,content admin-content vue-native-page,9,,hosp/transfers,1190,21,0,0
+流程与状态设计器,workflow,/workflow,content vue-native-page bc-page,3,,configuration-studios.ts,4,0,0,0
+急诊患者全景,er-patient-overview,/er-patient-overview,content admin-content vue-native-page emergency-depth-page,15,,ed/triage,222,0,0,0
+急诊临床时间线,er-clinical-timeline,/er-clinical-timeline,content admin-content vue-native-page emergency-depth-page,0,,ed/edstays + vitalsign + pyxis,2564,0,0,0
+急诊安全门禁,er-safety-gates,/er-safety-gates,content admin-content vue-native-page emergency-depth-page,0,,ed/triage,222,0,0,0
+急诊去向与转运就绪度,er-transfer-readiness,/er-transfer-readiness,content admin-content vue-native-page emergency-depth-page,0,,ed/edstays,222,0,0,0
+急诊证据台账,er-evidence-ledger,/er-evidence-ledger,content admin-content vue-native-page emergency-depth-page,0,,ed/edstays + vitalsign + pyxis,2564,7,0,0
+模拟接口,mock-interfaces,/mock-interfaces,content vue-native-page mock-interface-page,4,,contracts/openapi.json,5,18,0,0

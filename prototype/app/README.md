@@ -1,59 +1,45 @@
-# HaoEMR 可视化交互原型
+# HaoEMR 交互原型
 
-这是 PRD v0.15 的 Full-Coverage BUILD。SCR-001–175 均已映射到可运行页面，并增加门诊域内病历、真正的全院病历工作队列、10 类核心专科的 70 个专业深页、全局 AI医助小南及完整治理页面。所有数据均为合成数据。
+在已准备预览库的本机双击 [启动原型.command](../启动原型.command)，或直接打开 [EVA 工作台](http://127.0.0.1:4173/#/ai-assistant)。本机原型登录页已固定填入项目公开的开发账号 `linwei` 和密码 `HaoEMR-dev!`，点击「登录系统」即可进入。页面底部可打开目录、业务流程、设计说明和关联资料。点击「收起」可缩小评审栏。
 
-## 运行
+## 业务页面
 
-从仓库根目录执行：
+原型直接加载 [App.vue](../../web/src/vue/App.vue)、[项目路由](../../web/src/vue/router.ts) 和应用样式。登录、岗位权限、患者选择、业务表单与详情使用项目服务。页面目录列出 207 个入口，其中含登录页和规划页。40 条参数路径需要从所属页面选择具体记录。权限与业务对象决定可用的操作。
+
+[逐页检查](../data/native-coverage.csv) 记录浏览器访问期间的请求数量、响应异常、页面表格行数、警告和关联资料。表格行数包含界面提示行，缓存可减少同一会话中的请求数，页面资料条数只统计资料面板的第一项。各项均不能用于计算院内业务量。
+
+[详情检查](../data/detail-coverage.csv) 按路径列出核验范围。使用库内编号访问的页面包括文书版本、人员、设备、科研项目、评级、临床资质和病案。治理页面的行动、证据与复核记录依赖实际操作，父项存在时也可能显示空列表。
+
+## 数据与 EVA
+
+本机服务连接 `.local-preview/native-review/pgdata`，数据库来自本机演示库副本。项目开发环境使用合成病例。副本建立时有 56 位患者、58 次就诊、72 份文书、70 条医嘱和 54 条结果。操作会写入副本，请勿录入真实患者信息。模型密钥目录独立，外部模型调用关闭。
+
+进入工作台时，预览选项 `evaOpenLatestHistory` 自动展示当前就诊最近一次任务。点击右侧「聊天记录」可打开其他任务。张慧敏的门诊有 21 条记录，陈国栋的急诊有 2 条，李沐晴的住院暂无记录。结果均来自已有运行，处于待医生审阅状态。展开执行过程、来源依据可查看详情。顶栏 EVA 中窗、右侧窗也可以浏览当前就诊历史。项目常规入口不启用这个预览选项。
+
+[离线文件](../prototype.html) 可独立浏览[关联资料](../data/README.md)，包括 MIMIC-IV 公开脱敏数据、专科公开样本、编码和项目配置。化名与公开编号仅在资料面板内关联，查询不会写入业务服务。参见[来源清单](../data/coverage.csv)。
+
+## 本机环境与验证
+
+启动脚本使用本机现有 PostgreSQL 18、Corretto 21、构建好的 Spring Boot jar、预览数据库和 web 依赖。数据库、API、网页分别监听本机端口 55446、8096、4173。启动脚本只适用于准备过这些资源的工作区。其他机器可直接浏览离线资料。
+
+从项目根目录执行以下命令。重新构建后，重新启动网页服务即可加载新的文件。
 
 ```bash
-python3 -m http.server 4173 --directory prototype/app
+node prototype/build-self-contained.mjs
+launchctl remove local.haoemr.review.web
+./prototype/启动原型.command
+node prototype/app/verify-connected.mjs
+node prototype/app/verify-eva.mjs
+node prototype/app/verify-route-contract.mjs
+node prototype/app/verify-records.mjs
+node prototype/app/verify-details.mjs
+node prototype/app/verify-traceability.mjs
 ```
 
-访问 `http://127.0.0.1:4173/#clinical`。AI医助小南可从任意页面顶栏 `✦` 或右下角入口打开。
+停止本机预览可执行以下命令。副本继续保留。
 
-## 一级产品域
-
-- 临床工作域：临床门户、门诊工作台、急诊工作台、住院工作站及患者通用能力
-- 病历与质量：病历中心、医疗质量中心、病案资产中心
-- 业务协同：诊疗执行中心、统一任务与临床路径
-- 数据中心：集成、迁移、质量、设备、科研
-- AI 中心：AI医助小南、模型、Agent、Skill、Tool、评估与运行治理
-- 业务配置：能力包、流程、表单、规则、职责范围、发布与升级
-- 系统管理：组织、账户、角色、权限、认证、字典、主数据、参数、作业和审计
-
-## 核心路由分组
-
-- 临床门户：`#clinical`、`#clinical-tasks`、`#credentials`
-- 门诊：`#outpatient`、`#opd-record`、`#opd-diagnosis`、`#opd-orders`、`#opd-results`、`#opd-consult`、`#opd-followup`
-- 病历中心：`#record`、`#record-editor`、`#record-sources`、`#record-qc`、`#record-sign`、`#record-versions`、`#record-diff`；LIS/PACS 临床调阅：`#lis-report`、`#pacs-viewer`
-- 急诊工作台：`#emergency`、`#er-triage`、`#er-record`、`#er-nursing`、`#er-observation`、`#er-handoff`
-- 住院：`#inpatient`、`#inpatient-overview`、`#inpatient-course`、`#inpatient-doc-editor`、`#inpatient-doc-qc`、`#inpatient-doc-versions`、`#ip-orders`、`#ip-results`、`#ip-consult`、`#ip-pathway`、`#inpatient-discharge`、`#ward`
-- 病案资产：`#archive-assets`、`#archive-catalog`、`#archive-scan`、`#archive-integrity`、`#archive-borrow`、`#archive-preservation`、`#asset-detail`
-- 集成与迁移：`#integration`、`#integration-connectors`、`#integration-mapping`、`#integration-messages`、`#migration`
-- 科研统计：`#research`、`#cohort-builder`、`#research-stats`、`#research-dataset`
-- AI医助小南：`#ai-center`、`#ai-assistant`、`#ai-reminder-detail`、`#ai-capture`、`#ai-action-review`、`#ai-assistant-policy`
-- AI 平台：`#models`、`#model-connection`、`#model-routing`、`#model-evaluation`、`#agent-catalog`、`#agent`、`#agent-context`、`#tool-catalog`、`#skill-catalog`、`#agent-compose`、`#agent-evals`、`#aiops`
-- 业务配置：`#workflow`、`#capability-pack`、`#form-designer`、`#rule-center`、`#scope-designer`、`#config-release`、`#config-upgrade`
-- 科室适配与病理：`#specialty-coverage`、`#pathology-workbench`；院科质控：`#department-qc`
-- 核心专科：`#specialty-center`，以及妇产、生殖、儿科、新生儿、精神、眼科、耳鼻喉、口腔、皮肤、中医各自的 `-workbench`、`-record`、`-evidence`、`-treatment`、`-care`、`-followup`、`-qc` 七层路由
-- 系统管理：`#admin`、`#admin-org`、`#admin-users`、`#admin-roles`、`#admin-permissions`、`#admin-auth`、`#admin-dictionaries`、`#admin-master-data`、`#admin-templates`、`#admin-parameters`、`#admin-jobs`、`#admin-audit`
-
-## 本轮设计重点
-
-- 病历总览页只负责判断任务，正文编辑、来源、质控、签署和版本比较独立分层，避免固定三栏挤压正文。
-- LIS/PACS 既有临床调阅入口，也能反向进入消息 Trace、映射和业务对账。
-- 病案资产扩展到目录、扫描编目、完整性验真、借阅复制、长期保存和原件/转换件对照。
-- 科研统计绑定项目、伦理、用途、队列版本、数据快照、脱敏、质量报告和到期策略，不回写临床事实。
-- 系统管理将组织、人员、账号、岗位、资质、角色、权限和数据范围分离建模，并补齐认证、字典/术语、主数据、模板编号、参数、作业和管理审计。
-
-## 验证口径
-
-- JavaScript 语法检查：`node --check prototype/app/app.js`、`node --check prototype/app/extensions.js` 与 `node --check prototype/app/coverage.js`
-- PRD/原型追踪检查：`node prototype/app/verify-traceability.mjs`，要求 FR/AC 138/138 且所有路由引用存在；清单见 `prototype/traceability.csv`
-- 浏览器目标：桌面 Web，逐路由验证主标题、主体内容、一级导航高亮、全局 AI 入口、横向溢出和控制台错误
-- v0.10 回归结果：123/123 个路由通过；无缺失主标题、无缺失全局 AI 入口、无横向溢出、无多重一级菜单归属。病历、质量、病案之间只通过带“跨域”标识的入口跳转。
-- v0.13 增量：门诊“本次门诊病历”固定进入 `#opd-record`，“跨域：全院病历中心”固定进入 `#record`，兼容 `#record` 与 `#/record` 深链；10 个核心专科新增检查/设备证据、诊疗执行和随访交接页，并入原 S01–S10。
-- v0.13 回归结果：194/194 路由、70/70 专科页真实浏览器通过；失败路由 0、控制台错误 0、页面错误 0、横向溢出 0。证据见 `prototype/browser-verification-v013.json` 和 `artifacts/playwright/v013/`。
-- 自包含离线原型：`prototype/prototype.html`；由 `prototype/build-self-contained.mjs` 生成并嵌入可追溯栅格资产。
-- 这不是生产系统，不包含真实患者数据、真实接口、真实签名或医疗设备集成。
+```bash
+launchctl remove local.haoemr.review.web
+launchctl remove local.haoemr.review.api
+pg_ctl -D .local-preview/native-review/pgdata -m fast -w stop
+```

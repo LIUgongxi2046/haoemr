@@ -132,7 +132,7 @@ HAOEMR_MENU_SEED_ROUTES=archive-catalog npm --prefix web run seed:data:all-menus
 | 接口定义 | `contracts/` | OpenAPI、生成器及生成产物 |
 | AI 与安全测试 | `evals/`、`security/` | AI golden eval、红队载荷与可执行安全检查 |
 | 工程与部署 | `scripts/`、`deploy/`、`gradle/` | 本机检查、数据库工具、容器与构建工具链 |
-| 可运行原型 | `prototype/` | 页面原型与交互验证工具 |
+| 可运行原型 | [本机 EVA 工作台](http://127.0.0.1:4173/#/ai-assistant) · [离线资料](prototype/prototype.html) | [原型设计与启动说明](prototype/app/README.md) |
 | 项目文档 | `docs/` | 产品、设计、开发与部署说明 |
 | 验收资产 | `artifacts/` | 浏览器审计报告和验收脚本 |
 | 合成样例 | `samples/` | 开发与测试使用的合成数据 |

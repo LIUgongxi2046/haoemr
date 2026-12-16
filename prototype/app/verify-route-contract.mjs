@@ -1,68 +1,63 @@
-import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { webRequire } from '../read-design.mjs';
+import { review } from './review-browser.mjs';
+const { csvFormat } = webRequire('d3-dsv');
 
-const read = relative => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
-const app = read('./app.js');
-const index = read('./index.html');
-const specialtyV13 = read('./specialty-v13.js');
-const routeMap = read('../../docs/design/ui-delivery/route-design-map.csv').trim().split(/\r?\n/).slice(1);
-const titles = JSON.parse(read('../../docs/design/ui-delivery/route-titles.json'));
-const traceability = read('../traceability.csv');
-const prototypeHtml = read('../prototype.html');
-
-const specialtyLabels = {
-  obgyn: '妇产科',
-  reproductive: '生殖医学',
-  pediatrics: '儿科',
-  neonatal: '新生儿科',
-  mental: '精神心理科',
-  ophthalmology: '眼科',
-  ent: '耳鼻咽喉科',
-  dental: '口腔科',
-  dermatology: '皮肤科',
-  tcm: '中医科'
-};
-const modes = ['workbench', 'record', 'evidence', 'treatment', 'care', 'followup', 'qc'];
-const expectedSpecialtyRoutes = Object.keys(specialtyLabels).flatMap(key => modes.map(mode => `${key}-${mode}`));
-const mapRoutes = new Set(routeMap.map(line => line.split(',')[2]?.replaceAll('"', '')));
-const failures = [];
-const assert = (condition, message) => { if (!condition) failures.push(message); };
-
-assert(routeMap.length === 194, `route map expected 194 rows, got ${routeMap.length}`);
-assert(Object.keys(titles).length === 194, `route titles expected 194 entries, got ${Object.keys(titles).length}`);
-expectedSpecialtyRoutes.forEach(route => {
-  assert(mapRoutes.has(route), `route map missing ${route}`);
-  assert(Boolean(titles[route]), `route title missing ${route}`);
+await review(async page => {
+  const click = name => page.locator('.pt-dock').getByRole('button', { name, exact: true }).click();
+  await click('页面目录');
+  const entries = await page.locator('.pt-pages button').evaluateAll(nodes =>
+    nodes.map(n => ({ id: n.dataset.page, path: n.dataset.path, title: n.querySelector('strong').innerText })));
+  assert.equal(new Set(entries.map(e => e.id)).size, 207);
+  await page.locator('.pt-directory header button').click();
+  const rows = [];
+  const calls = [];
+  const requests = new Set();
+  page.on('request', req => { if (new URL(req.url()).pathname.startsWith('/api/')) requests.add(req); });
+  page.on('requestfinished', req => requests.delete(req));
+  page.on('requestfailed', req => requests.delete(req));
+  page.on('response', res => {
+    if (requests.has(res.request())) calls.push({ path: new URL(res.url()).pathname, status: res.status() });
+  });
+  for (const { id, path, title } of entries) {
+    if (id === 'login-context') {
+      rows.push({ 页面: title, 标识: id, 路径: path, 组件: '登录表单', 请求数: 1, 异常状态: '', 资料: '登录验证通过' });
+      continue;
+    }
+    calls.length = 0;
+    await page.evaluate(path => { location.hash = path; }, path);
+    await page.waitForFunction(id => document.querySelector('.pt-dock').dataset.route === id, id);
+    await page.waitForFunction(() => document.querySelector('.pt-dock').dataset.pending === '0');
+    await page.waitForFunction(() => document.querySelector('main, [data-page-root]')?.innerText.trim());
+    await page.waitForFunction(() => document.fonts.status === 'loaded');
+    const deadline = Date.now() + 60000;
+    while (Date.now() < deadline) {
+      const count = calls.length;
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+      if (!requests.size && count === calls.length && await page.locator('.pt-dock').getAttribute('data-pending') === '0') break;
+    }
+    assert.equal(requests.size, 0, id + ' ' + [...requests].map(r => new URL(r.url()).pathname).join(','));
+    assert.equal(await page.locator('.pt-dock').getAttribute('data-pending'), '0', id);
+    const native = await page.evaluate(() => {
+      const root = document.querySelector('[data-page-root]') ?? document.querySelector('main');
+      return { component: root.className, rows: root.querySelectorAll('tbody tr').length,
+        alerts: [...root.querySelectorAll('[role=alert]')].filter(n => n.innerText.trim()).length,
+        empty: root.querySelectorAll('.admin-empty, .state-page.empty, .empty-state, .empty-row').length };
+    });
+    await click('关联资料');
+    const data = page.locator('.pt-directory [data-records]');
+    await data.waitFor();
+    assert.equal(await data.getAttribute('data-records'), id);
+    const count = Number(await data.getAttribute('data-count'));
+    assert.ok(count > 0, id);
+    await page.locator('.pt-directory[open] > header button').click();
+    const errors = calls.filter(c => c.status >= 400);
+    rows.push({ 页面: title, 标识: id, 路径: path, 组件: native.component, 请求数: calls.length,
+      异常状态: errors.map(c => c.status).join(' '), 资料: await data.getAttribute('data-source'),
+      首项资料条数: count, 页面表格行数: native.rows, 警告数: native.alerts, 空状态元素数: native.empty });
+    console.log(rows.length, id, calls.length, errors.length, native.alerts);
+  }
+  writeFileSync(new URL('../data/native-coverage.csv', import.meta.url), '\ufeff' + csvFormat(rows) + '\n');
+  assert.deepEqual(rows.filter(row => row.异常状态).map(row => row.标识), []);
 });
-
-assert(/id:'record',\s*label:'全院病历中心',\s*icon:'▤',\s*group:'病历与质量'/.test(app), 'global record sidebar ownership is not explicit');
-assert(index.includes('specialty-v13.js'), 'index does not load specialty-v13.js');
-assert(specialtyV13.includes("['evidence','treatment','followup']"), 'three new specialty modes are not registered');
-assert(specialtyV13.includes("['workbench','工作台'],['record','专科病历'],['evidence','检查与设备'],['treatment','诊疗执行'],['care','关键流程'],['followup','随访交接'],['qc','质控安全']"), 'seven-layer specialty navigation contract is incomplete');
-assert(specialtyV13.includes('data-route-contract="opd-record"'), 'outpatient local record route contract is missing');
-assert(specialtyV13.includes('data-route-contract="global-record"'), 'global record cross-domain route contract is missing');
-assert(specialtyV13.includes("current==='opd-record'?'outpatient':'record'"), 'record active-owner normalization is missing');
-assert(specialtyV13.includes("replace(/^#\\/?/,'')"), 'hash and hash-slash route normalization is missing');
-Object.entries(specialtyLabels).forEach(([key, label]) => {
-  assert(new RegExp(`\\n\\s*${key}:\\s*\\{`).test(specialtyV13), `specialty expansion missing ${key}`);
-  assert(titles[`${key}-evidence`] === `${label}检查、设备与来源证据`, `evidence title mismatch ${key}`);
-  assert(titles[`${key}-treatment`] === `${label}诊疗执行中心`, `treatment title mismatch ${key}`);
-  assert(titles[`${key}-followup`] === `${label}随访、转诊与交接`, `followup title mismatch ${key}`);
-});
-
-assert((traceability.match(/,核心专科工作台,VERIFIED/g) || []).length === 10, 'FR-129–138 must be VERIFIED after the 194-route browser regression');
-assert(prototypeHtml.includes('data-image-source="generated"'), 'self-contained prototype does not include generated image contract');
-assert(prototypeHtml.includes('data-route-contract="global-record"'), 'self-contained prototype does not include global record route contract');
-
-if (failures.length) {
-  console.error(JSON.stringify({ status: 'FAIL', failures }, null, 2));
-  process.exit(1);
-}
-
-console.log(JSON.stringify({
-  status: 'PASS',
-  routes: '194/194',
-  specialtyRoutes: '70/70',
-  newSpecialtyRoutes: '30/30',
-  routeOwnership: 'opd-record/outpatient; record/global-record-center',
-  browserStatus: 'VERIFIED_194_OF_194'
-}));

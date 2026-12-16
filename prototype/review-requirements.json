@@ -1,0 +1,10 @@
+[
+  {
+    "fr": "FR-123", "ac": "AC-123", "routes": ["ai-assistant", "opd-record", "ai-capture"],
+    "scope": "复核候选字段、采用至文书、查看运行证据。各类 Tool 动作的完整审批与恢复仍需独立验收。"
+  },
+  {
+    "fr": "FR-124", "ac": "AC-124", "routes": ["agent-context", "models", "agent-evals", "aiops"],
+    "scope": "查看资料范围、模型授权、评测与运行治理。提醒负担、静默策略和效果指标仍需独立验收。"
+  }
+]

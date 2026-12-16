@@ -1,0 +1,156 @@
+.pt-dock { position:fixed; z-index:110; right:16px; bottom:12px; display:flex; align-items:center; padding:5px; gap:2px; border-radius:12px; background:var(--nav); box-shadow:0 6px 20px #102a4333; color:white; font-size:12px }
+.pt-dock span { padding:0 10px; color:#a7def6 }
+.pt-dock button,.pt-directory nav button,.pt-eva aside button { border:0; background:none; color:inherit; padding:9px; cursor:pointer; border-radius:7px }
+.pt-dock button:hover { background:#315576 }
+.pt-login > a { position:fixed; top:18px; right:20px; padding:12px 20px }
+.pt-library { max-width:1200px; margin:4vh auto; padding:16px 16px 92px }
+.pt-dock { max-width:calc(100vw - 32px); overflow:auto; white-space:nowrap }
+.pt-directory .pt-data nav { flex-wrap:wrap; padding:0 }
+.pt-connected .pt-dock span { color:white }
+.pt-offline .clinical-portal-page :is(.domain-alerts,.domain-footer,.page-title p),.pt-offline .sidebar .nav-item .nav-count { display:none }
+.pt-offline .clinical-portal-page .domain-metrics > div:not(.pt-total) { display:none }
+.pt-offline .clinical-portal-page .domain-metrics { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.pt-offline .clinical-portal-page .page-title::after { content:'MIMIC-IV 2.2 · 公开脱敏数据 · 历史样本合计'; color:var(--muted); font-size:13px }
+.pt-data { width:100%; margin:14px 0; max-width:100%; box-sizing:border-box; color:var(--ink); overflow-wrap:anywhere }
+.pt-login .pt-data { margin:16px auto 80px; width:min(1000px,94vw) }
+.pt-data .pt-data-bar,.pt-data .pt-data-bar>div,.pt-data-context { display:flex; align-items:center; gap:9px; flex-wrap:wrap }
+.pt-data .pt-data-bar { justify-content:space-between; margin-bottom:12px }
+.pt-data .pt-data-bar>div { min-width:0 }
+.pt-data .pt-data-bar small,.pt-data .pt-attribution { color:var(--muted); font-size:12px; line-height:1.6 }
+.pt-data .pt-data-kind { color:#0e6c64; background:#e1f6f2; font-size:12px; padding:4px 8px; border-radius:6px }
+.pt-data:not([data-kind="脱敏记录"]) .pt-data-kind { color:var(--blue); background:var(--blue-50) }
+.pt-data .pt-table { margin:10px 0; border:1px solid var(--line); border-radius:8px }
+.pt-data .pt-table table { width:100%; border-spacing:0; text-align:left; font-size:13px }
+.pt-data .pt-table :is(th,td) { min-width:78px; max-width:290px; white-space:normal; padding:9px; line-height:1.5; text-align:left; font-variant-numeric:tabular-nums }
+.pt-data .pt-table tr:hover td { background:var(--blue-50) }
+.pt-data .pt-table :is(td,th):last-child { position:sticky; right:0; background:white; min-width:68px; white-space:nowrap; box-shadow:-2px 0 5px #1634510c }
+.pt-data .pt-table td:first-child { color:var(--blue); font-weight:600 }
+.pt-data .pt-table :is(th,td):first-child:has(.pt-patient-name),.pt-data[data-kind="脱敏记录"] .pt-table th:first-child { min-width:114px }
+.pt-patient-name { border:0; padding:0; background:none; color:var(--blue); font:inherit; font-size:14px; cursor:pointer }
+.pt-patient-name:hover { text-decoration:underline }
+.pt-patient-id { display:block; margin-top:4px; font-weight:400; color:#526c88; font-size:12px }
+.pt-data .btn { height:auto; min-height:28px; padding:5px 9px; font-size:12px; margin:0 }
+.pt-data td .btn + .btn { margin-left:5px; color:var(--blue) }
+.pt-data input[type=search] { width:min(230px,100%); padding:8px 12px; font:inherit; font-size:13px; border:1px solid var(--line); border-radius:8px }
+.pt-data-context { padding:8px 12px; color:#1b4b7a; background:#eef7ff; font-size:13px; border-radius:8px }
+.pt-data summary,.pt-panel summary { cursor:pointer }
+.pt-data pre { max-height:260px; white-space:pre-wrap; overflow:auto }
+.pt-data .pt-spec dt { overflow-wrap:anywhere; white-space:normal }
+.pt-data .pt-spec dt small { display:block }
+.pt-data .pt-spec dd { overflow-wrap:anywhere }
+.pt-clinical .pt-path-list { max-height:340px; overflow:auto; margin:12px 0 }
+.pt-path-list button { display:block; width:100%; padding:9px 5px; font:inherit; font-size:13px; text-align:left; border:0; background:white; cursor:pointer; color:var(--ink) }
+.pt-path-list button:is(:hover,[aria-pressed=true]) { color:var(--blue); background:var(--blue-50) }
+.pt-directory { width:min(880px,94vw); max-height:88dvh; padding:0; background:white; color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:0 28px 90px #102a4344 }
+.pt-directory::backdrop { background:#102a4370 }
+.pt-directory[open],.pt-directory form { display:flex; flex-direction:column; min-height:0 }
+.pt-directory header,.pt-eva section header,.pt-eva footer > div { display:flex; align-items:center; justify-content:space-between; gap:10px }
+.pt-directory header { padding:16px 20px; font-size:17px; border-bottom:1px solid var(--line) }
+.pt-directory nav { display:flex; padding:10px 16px 0; gap:4px }
+.pt-directory nav button { font-weight:600; font-size:13px }
+.pt-body { overflow:auto; padding:16px 20px 24px; overscroll-behavior:contain }
+.pt-filter,.pt-fields,.pt-pages,.pt-specialties { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+.pt-filter { grid-template-columns:1fr minmax(112px,28%); position:sticky; top:-16px; background:white; padding:10px 0; z-index:1 }
+.pt-filter :is(input,select),.pt-fields :is(input:not([type=checkbox],[type=radio]),select,textarea),.pt-eva textarea { display:block; width:100%; padding:9px 10px; border-radius:7px; border:1px solid var(--line); color:var(--ink); background:white; line-height:1.5 }
+.pt-fields label { display:grid; gap:6px; min-width:0; align-content:start; color:#415976; font-size:13px }
+.pt-fields :is(input,select,textarea):is(:disabled,[readonly]) { background:#f4f7fa; color:var(--muted) }
+.pt-fields em { color:var(--red) }
+.pt-fields .wide { grid-column:1/-1 }
+.pt-fields fieldset { border:1px solid var(--line); border-radius:8px }
+.pt-fields fieldset label { display:inline-flex; padding:6px 10px }
+.pt-pages :is(button,a),.pt-specialties a,.pt-related a { display:grid; gap:5px; padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:white; text-align:left; color:var(--nav); text-decoration:none; font-size:13px; cursor:pointer; overflow-wrap:anywhere }
+.pt-pages small,.pt-directory small,.pt-screen small { color:var(--muted); font-size:11px }
+.pt-pages :is(button,a):hover,.pt-specialties a:hover,.pt-related a:hover,.pt-directory button:is([aria-pressed=true],[aria-current=page],:hover),.pt-screen .btn:is([aria-pressed=true],[aria-current=page]),.pt-eva aside button:is([aria-pressed=true],:hover) { background:var(--blue-50); color:var(--blue); border-color:#abccf6 }
+.pt-directory p,.pt-panel p,.pt-eva p,.pt-empty p { color:var(--muted); font-size:13px; line-height:1.7; margin:10px 0 }
+.pt-flow { padding:12px 0; border-bottom:1px solid var(--line) }
+.pt-flow h3,.pt-panel h2,.pt-specialties h2,.pt-eva h2 { font-size:15px; margin:0 0 12px; color:var(--nav) }
+.pt-flow .btn,.pt-panel > .btn,.pt-eva aside .btn { margin:0 6px 6px 0; white-space:normal; height:auto }
+.pt-spec { display:grid; grid-template-columns:96px minmax(0,1fr); line-height:1.65; font-size:13px }
+.pt-spec dt,.pt-spec dd { border-bottom:1px solid var(--line); padding:11px 0; margin:0; overflow-wrap:anywhere }
+.pt-spec dt { color:var(--muted) }
+.pt-directory code,.pt-panel code { display:block; font-size:12px; overflow-wrap:anywhere; color:#405977; margin:6px 0 }
+.pt-empty,.pt-specialties .card,.pt-panel,.pt-eva .card { padding:18px; min-width:0 }
+.pt-empty { margin-top:16px }
+.pt-screen .page-heading { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; margin:18px 0 }
+.pt-screen .page-heading > div { flex:1 1 280px }
+.pt-screen .page-heading h1 { margin:4px 0; font-size:21px }
+.pt-screen .page-heading p { margin:0; line-height:1.65; font-size:13px; color:var(--muted) }
+.pt-screen .page-heading .eyebrow { color:var(--blue); font-size:11px }
+.pt-workspace,.pt-eva { display:grid; grid-template-columns:minmax(0,1fr) minmax(235px,25%); gap:14px; align-items:start }
+.pt-stack,.pt-specialties .card,.pt-related { display:grid; gap:12px; min-width:0; align-content:start }
+.pt-specialties { grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)) }
+.pt-specialties .card,.pt-related { gap:5px }
+.pt-specialties a,.pt-related a { padding:9px; border-color:transparent; color:#175da8; background:#f6f9fc }
+.pt-tabs,.pt-tags { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px }
+.pt-panel .pt-tabs:last-child { margin-bottom:0 }
+.pt-tabs .btn { height:auto; white-space:normal; text-align:left; line-height:1.45 }
+.pt-tags span { padding:5px 8px; background:#edf4fb; color:#345778; font-size:12px; border-radius:5px }
+.pt-sections { padding-left:18px; columns:2; line-height:2; font-size:13px }
+.pt-table { overflow:auto; max-width:100% }
+.pt-table th { white-space:nowrap }
+.pt-unbound { padding:26px 0; text-align:center }
+.pt-form { width:min(680px,94vw) }
+.pt-eva { grid-template-columns:176px minmax(0,1fr) 224px; align-items:stretch }
+.pt-eva aside button { display:block; width:100%; text-align:left; font-size:13px; padding:8px 10px }
+.pt-eva aside h2:not(:first-child) { margin-top:24px }
+.pt-eva .pt-eva-chat { display:flex; flex-direction:column; overflow:visible; min-width:0 }
+.pt-eva .pt-eva-chat > header { justify-content:flex-start; flex-wrap:wrap }
+.pt-eva-chat > header > div { flex:1; min-width:128px }
+.pt-eva-chat > header img { width:56px; height:48px; object-fit:contain }
+.pt-eva small { font-size:12px; line-height:1.55; color:#526c88; display:block }
+.pt-eva-subject { margin:12px 0; display:grid; gap:5px; background:#eef6ff; border:1px solid #d4e7fc; color:#164c80; border-radius:10px; padding:12px; font-size:13px; overflow-wrap:anywhere }
+.pt-eva-subject label { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:4px }
+.pt-eva-subject select,.pt-eva-picker input { border:1px solid #bdd2e8; color:#204164; background:white; border-radius:7px; padding:7px; font-size:13px; min-width:0; max-width:100% }
+.pt-eva-picker input { width:100% }
+.pt-eva-people { max-height:260px; overflow:auto; margin-top:8px; scrollbar-width:thin }
+.pt-eva-picker .btn { margin-top:10px; font-size:12px }
+.pt-eva-picker button { overflow-wrap:anywhere }
+.pt-eva-thread { flex:1; min-height:235px; max-height:360px; overflow:auto; overflow-wrap:anywhere; padding:0 8px 8px 0; font-size:13px; scrollbar-width:thin }
+.pt-eva .pt-eva-question { background:#edf4ff; color:#164c80; border-radius:12px 12px 0 12px; padding:8px 12px; margin:0 0 12px auto; width:fit-content; max-width:90% }
+.pt-eva-thread article { border-left:3px solid #8eb9ec; margin:12px 0; padding:6px 12px; background:#f8fafc }
+.pt-eva-thread article p { margin:4px 0; color:var(--ink) }
+.pt-eva-thread a { color:var(--blue); white-space:nowrap; text-decoration:none }
+.pt-eva footer { padding-top:12px; border-top:1px solid var(--line) }
+.pt-eva footer .pt-tabs { gap:6px; margin-bottom:8px }
+.pt-eva footer .pt-tabs button { font-size:12px; padding:6px 10px }
+.pt-eva .eva-panel-anchor:has([aria-label="选择模型"]) { display:none }
+.pt-eva-window { display:block; overflow:auto; overscroll-behavior:contain; padding:0 12px 16px; color:var(--ink); background:#f4f8fc; box-sizing:border-box }
+.pt-eva-window.global-ai-dialog { width:min(1160px,96vw); max-height:94dvh }
+.pt-eva-window > header { position:sticky; top:0; z-index:4; display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:10px 0; background:#f4f8fc }
+.pt-eva-window > header strong { margin-right:auto }
+.pt-eva-window > header .btn { font-size:12px; padding:6px 9px }
+.pt-eva-window > header [aria-pressed=true] { color:white; background:var(--blue) }
+.pt-eva.pt-compact { grid-template-columns:minmax(0,1fr) }
+.pt-eva.pt-compact .pt-team { display:flex; gap:6px; padding:8px; overflow:auto; white-space:nowrap; align-items:center }
+.pt-eva.pt-compact .pt-team h2 { margin:0 4px; font-size:13px }
+.pt-eva.pt-compact .pt-team button { width:auto }
+.pt-eva.pt-compact .pt-eva-chat { padding:12px }
+.pt-eva.pt-compact .pt-eva-picker { grid-column:1 }
+.pt-eva footer > div { margin:10px 0; flex-wrap:wrap }
+.pt-eva textarea { resize:vertical }
+.pt-clinical { display:grid; grid-template-columns:minmax(200px,22%) minmax(0,1fr) minmax(210px,24%); gap:14px; align-items:start }
+.pt-clinical aside .pt-fields { grid-template-columns:1fr }
+.pt-clinical footer { margin-top:16px }
+.pt-clinical input[type=search] { width:100%; border:1px solid var(--line); border-radius:8px; padding:9px }
+.pt-event { display:grid; grid-template-columns:92px minmax(0,1fr) auto; gap:8px; align-items:center; padding:13px 0; border-top:1px solid var(--line); font-size:13px; overflow-wrap:anywhere }
+.pt-event span { color:var(--muted) }
+.pt-metrics { margin-bottom:14px }
+@media(max-width:1100px) { .pt-clinical { grid-template-columns:1fr } .pt-metrics { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:1100px) { .pt-eva { grid-template-columns:150px minmax(0,1fr) } .pt-eva aside:last-child { grid-column:1/-1 } }
+@media(max-width:840px) {
+  .pt-workspace,.pt-fields,.pt-pages,.pt-eva { grid-template-columns:minmax(0,1fr) }
+  .pt-eva .pt-team { display:flex; gap:5px; padding:8px; overflow:auto; white-space:nowrap; align-items:center }
+  .pt-eva .pt-team h2 { margin:0; font-size:13px }
+  .pt-eva .pt-team button { width:auto }
+  .pt-eva .pt-eva-chat { padding:10px }
+  .pt-eva footer > div { gap:6px }
+  .pt-eva .eva-popover { max-width:calc(100vw - 80px) }
+  .pt-eva-window > header { gap:3px }
+  .pt-eva-window > header .btn { padding:5px 6px }
+  .pt-dock { right:50%; transform:translateX(50%); white-space:nowrap; max-width:98vw; bottom:6px }
+  .pt-dock button { padding:8px 6px }
+  .pt-directory nav { padding:7px 6px 0; gap:0 }
+  .pt-directory nav button { padding:8px; font-size:12px }
+  .pt-body,.pt-panel { padding:12px }
+  .pt-sections { columns:1 }
+}
